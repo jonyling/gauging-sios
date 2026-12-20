@@ -45,61 +45,62 @@ Every phase of building G&A's SI-OS deliberately practices specific skills on re
 
 ---
 
-## Full 28-Skill Mastery Map (19 of 28 Practiced)
+## Full 28-Skill Mastery Map (24 of 28 Practiced)
 
 ### Family 1: AI Thinking (12 Skills)
 - **Critical Reasoning**
   - [x] Frame the problem *(Day 1)*
-  - [x] Think critically *(Day 2: Stress-tested Ontology with Jurong Island DC coolant RFQ)*
+  - [x] Think critically *(Day 2–4: Audited all 5 Gemini RFQs and identified 5 real industrial quotation holes)*
   - [x] Map system-wide effects *(Day 1)*
-  - [x] Detect bias in AI output *(Day 2: Caught Magflow / single-brand RAG bias via physics & cross-principal guardrails)*
+  - [x] Detect bias in AI output *(Day 2–4: Caught Magflow bias, level-probe/flyer pollution, and radioactive solids meter in basic RAG)*
 - **Judgment & Accountability**
-  - [x] Calibrate trust in AI *(Day 3: Enforced materiality-first evaluation and G&A Engineering sizing authority vs. low-confidence principal escalation across 5 real RFQs)*
-  - [x] Form independent judgments *(Day 1–3: Added Systems >=50% GP floor, G&A sizing policy, and Emerson co-funding escalation)*
+  - [x] Calibrate trust in AI *(Day 3–4: Enforced materiality-first evaluation, G&A sizing authority, and healthy skepticism on BTU/ammonia assumptions)*
+  - [x] Form independent judgments *(Day 1–4: Systems >=50% GP floor, G&A sizing policy, Option C pragmatic AI disclosure, deferring prose polish while building foundation)*
   - [ ] Weigh ethical impact *(Day 5: Governance, safety liability, fair commercial use)*
-  - [x] Own AI-assisted outcomes *(Day 3: Built persistent CSV audit trail `data/quote_audit_log.csv` + GM sign-off workflow & separate Internal Review Sheet)*
-  - [ ] Disclose AI use *(Day 4: Internal & customer disclosure norms)*
+  - [x] Own AI-assisted outcomes *(Day 3–4: Persistent CSV audit trail + GM sign-off + Excel costing formula workbooks)*
+  - [x] Disclose AI use *(Day 4: Encoded Option C pragmatic policy — internal log always, conditional customer footer only when tender/NDA requires, set by GM/Outdoor Sales)*
 - **Adaptive Learning**
-  - [ ] Adapt to new AI capabilities *(Day 5: Model/tool evolution review)*
-  - [ ] Experiment with AI approaches *(Day 4: Compare single-pass vs Context-Gate quoting)*
-  - [x] Share effective AI practices *(Day 1–3: Anonymized LinkedIn/X build-in-public)*
+  - [ ] Adapt to new AI capabilities *(Day 5: Model/tool evolution & drift review)*
+  - [x] Experiment with AI approaches *(Day 4: Controlled live 3-approach experiment — Zero-Shot vs. Basic RAG vs. Full SI-OS Ontology on Gemini 2.5 Flash)*
+  - [x] Share effective AI practices *(Day 1–4: Anonymized LinkedIn/X build-in-public)*
 
 ### Family 2: AI Fluency (16 Skills)
 - **Delegation**
-  - [x] Break work into tasks *(Day 2: Decomposed RFQ-to-Quote into Human vs Deterministic Python vs LLM)*
-  - [x] Judge what to delegate *(Day 2–3: Defined Systems/Projects routing, GM gates, G&A vs Principal sizing boundary, and Tier 1/2/3 boundaries)*
-  - [x] Select AI tools and models *(Day 3: Separated deterministic Python physics/RAG expansion, ReportLab PDF rendering, and Tier-1-isolated LLM generation)*
-  - [x] Define acceptance criteria *(Day 3: Built executable materiality-first `VER-01`..`VER-05` scorecard + 5-RFQ Golden Benchmark Suite)*
+  - [x] Break work into tasks *(Day 2)*
+  - [x] Judge what to delegate *(Day 2–4)*
+  - [x] Select AI tools and models *(Day 3–4: Wired live Google Gemini 2.5 Flash alongside deterministic Python & openpyxl)*
+  - [x] Define acceptance criteria *(Day 3–4: Executable `VER-01`..`VER-05` scorecard + 16 automated unit tests)*
 - **Instruction & Context**
-  - [ ] Write effective prompts *(Day 4: Refine SolutionDesign & Proposal prompts for tiered options)*
-  - [x] Supply relevant context *(Day 1–3: Supplied 5 nuanced real-world RFQs including valves/flow computers/chemical analysis, Universal Terminal co-funding, variable ammonia quality, and BTU standard drift)*
-  - [x] Refine output through feedback *(Day 2–3: Split clean Customer Proposal PDF from Internal Governance Review Sheet; fixed 4 PDF/narrative defects)*
-  - [ ] Standardize reusable instructions *(Day 4: Package Ontology rules into reusable Agent Skills)*
+  - [x] Write effective prompts *(Day 4: Senior Singapore instrumentation engineer prompts + Tier-1 BOM curator + anti-price-out & MVT option framing)*
+  - [x] Supply relevant context *(Day 1–4)*
+  - [x] Refine output through feedback *(Day 2–4: Upgraded dual PDFs, LaTeX cleanup, and live Tailwind cockpit)*
+  - [x] Standardize reusable instructions *(Day 4: Packaged deep domain & governance rules into portable `skills/ga-rfq-governance/SKILL.md` and `skills/ga-instrumentation-physics/SKILL.md`)*
 - **Output Verification**
-  - [x] Evaluate AI output *(Day 2–3: Inspected verbatim Context Gate & PDF outputs with materiality-first judgment)*
-  - [x] Check sources and facts *(Day 1–3: Surgical 4-pillar datasheet fill — 1,071 PDFs / 1,018 `.txt` + `VER-01` datasheet citation check)*
-  - [x] Review AI reasoning *(Day 3: Audited end-to-end prompt chain; caught and sealed Phase A0 Intake Tier-3 leak)*
-  - [x] Diagnose AI errors *(Day 3: Fixed pre-RAG Coriolis/Oval Wheel gap, ReportLab XML/Markdown bugs, truncation, and Phase A0 redaction)*
+  - [x] Evaluate AI output *(Day 2–4)*
+  - [x] Check sources and facts *(Day 1–4)*
+  - [x] Review AI reasoning *(Day 3–4)*
+  - [x] Diagnose AI errors *(Day 3–4: Caught Phase A0 leak, same-second PDF filename collision, and Basic RAG radioactive bulk-solids mismatch)*
 - **Agent & Workflow Operations**
   - [ ] Orchestrate multiple agents *(Day 5: Multi-department handoff: Sales -> Systems -> Service -> Finance)*
-  - [ ] Integrate AI into workflows *(Day 4: Wire Streamlit UI + Excel ingestion for `RFQ-Reg.xlsx` & `Costing`)*
+  - [x] Integrate AI into workflows *(Day 4: Automated local `RFQ-Reg.xlsx`, formula-driven `Costing_Customer_YYYYMMDD.xlsx`, `Quotation-List_2026.xlsx`, and live `/cockpit` UI)*
   - [ ] Intervene on agent drift *(Day 5: Weekly exception & drift review loop)*
-  - [x] Protect data and privacy *(Day 1 designed; Day 2 enforced Phase C; Day 3 sealed Phase A0 Intake + dual-PDF boundary!)*
+  - [x] Protect data and privacy *(Day 1–4: Proven zero Tier-3 leak even in live Gemini 2.5 Flash experiment!)*
 
 ---
 
-## Day 3 Completed — Automated Eval-Audit Loop, Physics-Aware RAG & Dual PDFs
+## Day 4 Completed — Excel Integration, Portable Agent Skills, Live Tailwind Cockpit & 3-Approach Experiment
 
-### Day 3 Upgraded JTBD Task Statement
-> *"Construct an automated, materiality-first eval-audit loop (`VER-01`..`VER-05` + 5-RFQ golden benchmark suite) over G&A's SI-OS quotation pipeline, separating clean Customer-Ready Draft PDFs from Internal Governance & Sales Review Sheets while calibrating sizing authority and sealing Tier-3 commercial confidentiality."*
+### Day 4 Upgraded JTBD Task Statement
+> *"Test 3 distinct AI architectures (Zero-Shot, Basic RAG, and Full SI-OS) on messy real-world RFQs to quantify trade-offs, integrate local Tier-2/3 Excel workbooks and a live Tailwind cockpit into G&A's workflow, and codify deep process instrumentation knowledge into portable Agent Skills."*
 
 ### Shipped in Code
-- [x] **Surgical 4-Pillar Datasheet Fill + Pre-RAG Physics Query Expansion:** Expanded local knowledge base to 1,071 PDFs / 1,018 `.txt` files (cataloged in [`config/datasheet_sources.yaml`](../config/datasheet_sources.yaml)) and wired `OntologyEngine.expand_rag_query()` before `ProductMatchingAgent`, flipping the Google DC coolant `CATALOG COVERAGE GAP` green with live Coriolis/Oval Wheel retrieval.
-- [x] **G&A Sizing Authority & Domain Edge-Case Rules:** Encoded `GA_Engineering_Sizing` default vs. `Principal_Confirmation_Recommended` on low-confidence triggers, added `ENG-PHYS-04-VARIABLE-COMPOSITION` (variable ammonia quality), `ENG-STD-01-CALC-STANDARD-CHANGE` (revised BTU standards), balance-of-system buy-out detection (control valves, flow computers, coolant chemical analysis), and `GATE-COMM-PRINCIPAL-COFUND` (GM-Emerson load-sharing).
-- [x] **Dual Clean PDFs + Phase A0 Tier-3 Redaction:** Fixed ReportLab XML escaping (`G&A;`) and Markdown rendering (`##`, `**`), removed `solution[:1000]` truncation, split Customer-Ready Draft PDF from Internal SI-OS Review Sheet PDF in [`app/services/pdf_proposal.py`](../app/services/pdf_proposal.py), and sealed Phase A0 Intake redaction in [`agents/orchestrator.py`](../agents/orchestrator.py).
-- [x] **Executable Verification Scorecard & Audit Trail:** Added [`app/services/verification.py`](../app/services/verification.py) (`VER-01`..`VER-05`), [`app/services/audit_log.py`](../app/services/audit_log.py) (`data/quote_audit_log.csv` + `/api/quote/signoff`), dual PDF download buttons & GM sign-off form in [`main.py`](../main.py), and 11/11 passing automated tests ([`tests/test_ontology_day2.py`](../tests/test_ontology_day2.py) + [`tests/test_day3_verification.py`](../tests/test_day3_verification.py)).
+- [x] **Known Gaps Backlog & Option C Disclosure:** Logged all 5 real-world quotation holes into [`ontology/04_known_gaps_backlog.md`](04_known_gaps_backlog.md), encoded Option C pragmatic AI disclosure in [`ontology/02_governance_and_rules.yaml`](02_governance_and_rules.yaml), fixed same-second PDF filename collisions, and stripped stray Gemini LaTeX tokens in [`app/services/pdf_proposal.py`](../app/services/pdf_proposal.py).
+- [x] **Local Excel Workflow Integration:** Built [`app/services/excel_workflows.py`](../app/services/excel_workflows.py) generating formula-driven Tier-2/3 `Costing_Customer_YYYYMMDD.xlsx` workbooks (`List -> Discount -> Net Cost -> Sell -> GP% + GM_APPROVAL_CHECK`) and auto-updating `RFQ-Reg.xlsx` & `Quotation-List_2026.xlsx`.
+- [x] **Portable Domain Agent Skills:** Packaged G&A governance & deep process instrumentation field knowledge into [`skills/ga-rfq-governance/SKILL.md`](../skills/ga-rfq-governance/SKILL.md) and [`skills/ga-instrumentation-physics/SKILL.md`](../skills/ga-instrumentation-physics/SKILL.md) + [`app/services/skills_loader.py`](../app/services/skills_loader.py).
+- [x] **Live Dark-Mode Tailwind Cockpit:** Built [`app/static/cockpit.html`](../app/static/cockpit.html) served directly by FastAPI at `/cockpit` with 5 preset RFQs, Option C disclosure toggle, dual PDF + Excel Costing downloads, Agent Skills viewer, Excel Registers panel, and GM Sign-Off recorder.
+- [x] **Controlled 3-Approach AI Experiment:** Ran [`scripts/run_ai_approaches_experiment.py`](../scripts/run_ai_approaches_experiment.py) live on `gemini-2.5-flash` (results saved in [`benchmarks/day4_ai_approaches_experiment.json`](../benchmarks/day4_ai_approaches_experiment.json)); 16/16 unit tests passing.
 
-### Next Up: Day 4 — Workflow Integration & Reusable Agent Skills
-1. Wire real Excel ingestion & export (`RFQ-Reg.xlsx`, `Costing_Customer_YYYYMMDD.xlsx`, `Quotation-List_2026.xlsx`) into the SI-OS pipeline.
-2. Package G&A's Ontology governance checks into reusable Agent Skills + define internal/customer AI disclosure norms.
-3. **Skills Focus for Day 4:** `Integrate AI into workflows` + `Standardize reusable instructions` + `Write effective prompts` (AI Fluency) paired with `Disclose AI use` + `Experiment with AI approaches` (AI Thinking).
+### Final Milestone: Day 5 — Multi-Department Orchestration, Drift Review & Executive Pitch Deck (`24 -> 28 of 28`)
+1. Multi-department handoff workflow (**Sales → Systems → Service → Finance**) + Weekly Agent Drift & Exception Review loop.
+2. Ethical & safety-liability governance checklist (`Weigh ethical impact` + `Adapt to new AI capabilities`).
+3. Leadership pitch package (ready for your future discussion with Sinsang & Mingxiu).

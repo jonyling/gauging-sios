@@ -321,3 +321,23 @@ output_verification_acceptance_criteria:
     check: "Commercial context from Outdoor Sales is captured, or missing context is visibly flagged with clarifying questions."
   - id: VER-05
     check: "Regulatory/moat claims used in proposals match verified_internal or verified_regulatory status."
+
+# ---------------------------------------------------------------------------
+# 6. AI DISCLOSURE POLICY (DAY 4 — OPTION C, PRAGMATIC CONTEXT-DRIVEN)
+# ---------------------------------------------------------------------------
+ai_disclosure_policy:
+  mode: "Option_C_Internal_Default_Conditional_Customer"
+  internal_rule: >
+    Always record AI-assisted generation, active LLM model, VER-01..VER-05 scorecard,
+    and human engineer / GM sign-off inside the internal governance review sheet and
+    data/quote_audit_log.csv.
+  customer_rule: >
+    Do NOT add unsolicited AI disclaimers to routine customer proposals — a qualified
+    G&A engineer and/or General Manager reviews, owns, and takes accountability for
+    all sizing and commercial commitments. Include the concise customer-facing
+    disclosure footer ONLY when GM or Outdoor Sales flags requires_customer_ai_disclosure=true
+    (e.g., hyperscale data centre or LTA/government tender/NDA clauses).
+  customer_disclosure_footer: >
+    Disclosure: Internal engineering decision-support software was used to assist
+    document preparation; all technical selections, sizing, and commercial terms have
+    been reviewed and approved by Gauging & Automation Pte Ltd engineering personnel.

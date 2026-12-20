@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gauging SI-OS · Live Governance &amp; Quotation Cockpit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b1220; color: #e2e8f0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .card { background-color: #111a2e; border: 1px solid #1e2d4a; }
+    .input-box { background-color: #0b1220; border: 1px solid #263859; color: #e2e8f0; }
+    .input-box:focus { outline: none; border-color: #38bdf8; }
+  </style>
+</head>
+<body class="antialiased min-h-screen p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- Top Bar -->
+    <header class="card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Gauging &amp; Automation · SI-OS v0.4</span>
+          <span id="health-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Checking backend…</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-1 text-white">Super Intelligence Operating System — Live Quotation Cockpit</h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Ontology-Governed RFQ-to-Quote · Layer 1 Discipline Gate · Pre-Intake Tier-3 Isolation · Local Excel Costing · Portable Agent Skills
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchMainTab('quote')" id="nav-quote" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">Quote Workbench</button>
+        <button onclick="switchMainTab('excel')" id="nav-excel" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Excel Registers</button>
+        <button onclick="switchMainTab('skills')" id="nav-skills" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Agent Skills</button>
+        <button onclick="switchMainTab('audit')" id="nav-audit" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Audit Log</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: LIVE QUOTE WORKBENCH -->
+    <section id="tab-quote" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left Composer -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="card rounded-xl p-4 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Quick-Load Golden RFQs</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="loadPreset(0)" class="px-2.5 py-1 rounded-md text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700">RFQ 1 · Google DC</button>
+            <button onclick="loadPreset(1)" class="px-2.5 py-1 rounded-md text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700">RFQ 2 · Multi-Var</button>
+            <button onclick="loadPreset(2)" class="px-2.5 py-1 rounded-md text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700">RFQ 3 · Univ. Terminal</button>
+            <button onclick="loadPreset(3)" class="px-2.5 py-1 rounded-md text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700">RFQ 4 · Ammonia</button>
+            <button onclick="loadPreset(4)" class="px-2.5 py-1 rounded-md text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700">RFQ 5 · DC BTU</button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <div>
+              <label class="text-xs text-slate-400">Customer Name</label>
+              <input id="f-customer" type="text" value="Google Data Centre EPC" class="input-box w-full rounded-lg px-3 py-1.5 text-xs mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Project / RFQ Title</label>
+              <input id="f-project" type="text" value="Google Jurong Island DC Coolant Flowmetering System" class="input-box w-full rounded-lg px-3 py-1.5 text-xs mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">RFQ Technical &amp; Commercial Requirements</label>
+              <textarea id="f-req" rows="5" class="input-box w-full rounded-lg px-3 py-2 text-xs mt-1">For the new Google datacentre project on Jurong Island, we need a complete coolant flowmetering system including control valves, flow computers, and facilities for coolant chemical analysis. Technical details are not confirmed yet: it is a new coolant product which has low conductivity and might be rather viscous, located just before the pumping station.</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-xs text-slate-400">Default Qty</label>
+                <input id="f-qty" type="number" min="1" value="2" class="input-box w-full rounded-lg px-3 py-1.5 text-xs mt-1" />
+              </div>
+              <div>
+                <label class="text-xs text-slate-400">Project Stage</label>
+                <select id="f-stage" class="input-box w-full rounded-lg px-2 py-1.5 text-xs mt-1">
+                  <option value="Unknown">Unknown</option>
+                  <option value="Budgetary">Budgetary</option>
+                  <option value="Active_Tender">Active_Tender</option>
+                  <option value="Urgent_Replacement">Urgent_Replacement</option>
+                  <option value="Repeat_Spare">Repeat_Spare</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-xs text-slate-400">Price Sensitivity</label>
+                <select id="f-sens" class="input-box w-full rounded-lg px-2 py-1.5 text-xs mt-1">
+                  <option value="Unknown">Unknown</option>
+                  <option value="High_Competitive">High_Competitive</option>
+                  <option value="Balanced">Balanced</option>
+                  <option value="Spec_Driven">Spec_Driven</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400">Principal to Negotiate</label>
+                <input id="f-principal" type="text" placeholder="e.g., Emerson" class="input-box w-full rounded-lg px-3 py-1.5 text-xs mt-1" />
+              </div>
+            </div>
+            <div class="space-y-1.5 pt-1 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="f-briefed" type="checkbox" class="accent-sky-400" /> Outdoor Sales commercial context briefed
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-amber-300">
+                <input id="f-special" type="checkbox" class="accent-amber-400" /> Special Project / Special Discount (Tier 3 → GM)
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sky-300">
+                <input id="f-disclosure" type="checkbox" class="accent-sky-400" /> Client Tender/NDA requires AI Disclosure footer (Option C)
+              </label>
+            </div>
+          </div>
+
+          <button id="run-btn" onclick="runQuote()" class="w-full py-2.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
+            Run SI-OS Quotation Pipeline
+          </button>
+          <div id="run-status" class="text-xs text-slate-400 text-center hidden">Running Ontology + Gemini 2.5 Flash + Excel + Dual PDFs…</div>
+        </div>
+      </div>
+
+      <!-- Right Live Governance Output -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="empty-state" class="card rounded-xl p-8 text-center text-slate-400 text-sm">
+          Pick one of the 5 Golden RFQs on the left (or type your own) and click <strong class="text-sky-400">Run SI-OS Quotation Pipeline</strong> to generate live dual PDFs, a local Tier-2/3 Excel Costing sheet, and the VER-01–VER-05 scorecard.
+        </div>
+
+        <div id="result-panel" class="hidden space-y-4">
+          <!-- Balanced 4-card KPI strip -->
+          <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          <!-- Downloads Strip -->
+          <div id="downloads-bar" class="card rounded-xl p-3 flex flex-wrap items-center justify-between gap-2"></div>
+
+          <!-- Alerts -->
+          <div id="alerts-container" class="space-y-2"></div>
+
+          <!-- Curated BOM + Scorecard -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-3">
+            <div class="card rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2">Curated BOM (Surviving Layer 1+2)</div>
+              <ul id="res-bom" class="space-y-2 text-xs"></ul>
+            </div>
+            <div class="xl:col-span-2 card rounded-xl p-3.5 overflow-x-auto">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-xs font-bold uppercase tracking-wide text-slate-400">VER-01 – VER-05 Scorecard</div>
+                <span id="res-ver-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white"></span>
+              </div>
+              <table class="w-full text-xs text-left">
+                <thead class="text-slate-400 border-b border-slate-700">
+                  <tr><th class="py-1 pr-2">Check</th><th class="py-1 pr-2">Mat.</th><th class="py-1 pr-2">Status</th><th class="py-1">Finding</th></tr>
+                </thead>
+                <tbody id="res-ver-rows" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Clarifications & Outdoor Sales Brief -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="card rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wide text-sky-400 mb-2">Outdoor Sales Brief Card</div>
+              <ol id="res-sales" class="list-decimal list-inside space-y-1 text-xs text-slate-300"></ol>
+            </div>
+            <div class="card rounded-xl p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wide text-amber-400 mb-2">Engineering Clarifications</div>
+              <ol id="res-eng" class="list-decimal list-inside space-y-1 text-xs text-slate-300"></ol>
+            </div>
+          </div>
+
+          <!-- Customer Proposal Preview -->
+          <div class="card rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-xs font-bold uppercase tracking-wide text-emerald-400">Customer-Ready Proposal Draft (Tier 1 Clean)</div>
+              <span id="res-disc-badge" class="text-xs text-slate-400"></span>
+            </div>
+            <pre id="res-proposal" class="text-xs leading-relaxed whitespace-pre-wrap break-words text-slate-200 font-sans"></pre>
+          </div>
+
+          <!-- Live GM Sign-Off Form -->
+          <div class="card rounded-xl p-4 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-sky-400">Record GM / Project Lead Sign-Off (Persistent Audit Trail)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="s-by" type="text" value="General Manager" class="input-box rounded-lg px-3 py-1.5 text-xs" />
+              <select id="s-dec" class="input-box rounded-lg px-2 py-1.5 text-xs">
+                <option value="APPROVED">APPROVED</option>
+                <option value="APPROVED_WITH_CONDITIONS">APPROVED_WITH_CONDITIONS</option>
+                <option value="ESCALATED_TO_PRINCIPAL">ESCALATED_TO_PRINCIPAL</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+              <button onclick="submitSignoff()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">Record Sign-Off</button>
+            </div>
+            <input id="s-notes" type="text" placeholder="Decision rationale (e.g., Emerson agreed to 2.5% co-funding)" class="input-box w-full rounded-lg px-3 py-1.5 text-xs" />
+            <div id="s-msg" class="text-xs text-emerald-400 hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXCEL WORKFLOW REGISTERS -->
+    <section id="tab-excel" class="hidden space-y-4">
+      <div class="card rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Local Tier-2/3 Excel Workflow Integration</h2>
+          <button onclick="loadExcelRegisters()" class="px-3 py-1 rounded-lg text-xs bg-slate-800 border border-slate-700">Refresh</button>
+        </div>
+        <div id="excel-summary" class="text-xs text-slate-300">Loading Excel registers…</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PORTABLE AGENT SKILLS -->
+    <section id="tab-skills" class="hidden space-y-4">
+      <div id="skills-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: PERSISTENT AUDIT LOG -->
+    <section id="tab-audit" class="hidden">
+      <div class="card rounded-xl p-4 overflow-x-auto space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Persistent SI-OS Governance &amp; Sign-Off Audit Log</h2>
+          <button onclick="loadAuditLog()" class="px-3 py-1 rounded-lg text-xs bg-slate-800 border border-slate-700">Refresh</button>
+        </div>
+        <table class="w-full text-xs text-left">
+          <thead class="text-slate-400 border-b border-slate-700">
+            <tr><th class="py-2 pr-3">UTC Time</th><th class="py-2 pr-3">Quote ID</th><th class="py-2 pr-3">Event</th><th class="py-2 pr-3">Project</th><th class="py-2 pr-3">Routing</th><th class="py-2 pr-3">VER</th><th class="py-2">Sign-Off</th></tr>
+          </thead>
+          <tbody id="audit-rows" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const PRESETS = [
+      {
+        customer: "Google Data Centre EPC",
+        project: "Google Jurong Island DC Coolant Flowmetering System",
+        req: "For the new Google datacentre project on Jurong Island, we need a complete coolant flowmetering system including control valves, flow computers, and facilities for coolant chemical analysis. Technical details are not confirmed yet: it is a new coolant product which has low conductivity and might be rather viscous, located just before the pumping station.",
+        qty: 2, stage: "Unknown", sens: "Unknown", briefed: false, special: false, principal: "", disclosure: false
+      },
+      {
+        customer: "Jurong Utilities Pte Ltd",
+        project: "Multi-Variable Transmitter Replacement",
+        req: "Supply 2x multi-variable transmitter (pressure + temperature), 0-16 bar, 0-120 degC, 4-20mA HART, Ex Zone 2, accuracy 0.1% for utility line.",
+        qty: 2, stage: "Repeat_Spare", sens: "Balanced", briefed: true, special: false, principal: "", disclosure: false
+      },
+      {
+        customer: "Universal Terminal",
+        project: "Universal Terminal 10-Tank Expansion Tank Gauging System",
+        req: "Universal Terminal expansion of 10 tanks for tank gauging system. GP is already only 10% for Gauging but Customer wants further 5% discount to issue PO tomorrow. Need GM to call Emerson to share the load.",
+        qty: 10, stage: "Active_Tender", sens: "High_Competitive", briefed: true, special: true, principal: "Emerson", disclosure: false
+      },
+      {
+        customer: "Jurong Island Green Fuels Consortium",
+        project: "Jurong Island Ammonia Custody Transfer & Tank Gauging Package",
+        req: "Custody transfer system and SIL 2 tank gauging package for anhydrous ammonia bunkering terminal on Jurong Island. Note that the supply quality of ammonia would vary slightly from time to time.",
+        qty: 4, stage: "Unknown", sens: "Unknown", briefed: false, special: false, principal: "", disclosure: false
+      },
+      {
+        customer: "Singapore Hyperscale DC Operator",
+        project: "Data Centre Chilled-Water BTU Verification Audit",
+        req: "Chilled-water BTU thermal verification audit and Contrec flow computer review for our data centre. Please note there are some changes in how the BTU is calculated by the industry standards organization.",
+        qty: 1, stage: "Unknown", sens: "Unknown", briefed: false, special: false, principal: "", disclosure: true
+      }
+    ];
+
+    let lastQuoteId = "";
+
+    function loadPreset(i) {
+      const p = PRESETS[i];
+      document.getElementById("f-customer").value = p.customer;
+      document.getElementById("f-project").value = p.project;
+      document.getElementById("f-req").value = p.req;
+      document.getElementById("f-qty").value = p.qty;
+      document.getElementById("f-stage").value = p.stage;
+      document.getElementById("f-sens").value = p.sens;
+      document.getElementById("f-briefed").checked = p.briefed;
+      document.getElementById("f-special").checked = p.special;
+      document.getElementById("f-principal").value = p.principal;
+      document.getElementById("f-disclosure").checked = p.disclosure;
+    }
+
+    function switchMainTab(name) {
+      for (const t of ["quote", "excel", "skills", "audit"]) {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById(`nav-${t}`);
+        btn.className = t === name
+          ? "px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950"
+          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700";
+      }
+      if (name === "excel") loadExcelRegisters();
+      if (name === "skills") loadSkills();
+      if (name === "audit") loadAuditLog();
+    }
+
+    async function checkHealth() {
+      try {
+        const h = await (await fetch("/api/health")).json();
+        const pill = document.getElementById("health-pill");
+        pill.textContent = `${h.llm_model} (${h.llm_provider}) · ${h.datasheet_count} Datasheets`;
+        pill.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-700 text-emerald-300";
+      } catch (e) {
+        document.getElementById("health-pill").textContent = "API Offline";
+      }
+    }
+
+    async function runQuote() {
+      const btn = document.getElementById("run-btn");
+      const status = document.getElementById("run-status");
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+      status.classList.remove("hidden");
+
+      try {
+        const payload = {
+          customer_name: document.getElementById("f-customer").value,
+          project_name: document.getElementById("f-project").value,
+          requirements_text: document.getElementById("f-req").value,
+          quantity_hint: Number(document.getElementById("f-qty").value || 1),
+          include_pricing: true,
+          generate_pdf: true,
+          generate_excel_costing: true,
+          outdoor_sales_briefed: document.getElementById("f-briefed").checked,
+          project_stage: document.getElementById("f-stage").value,
+          price_sensitivity: document.getElementById("f-sens").value,
+          is_special_project_discount: document.getElementById("f-special").checked,
+          principal_to_negotiate: document.getElementById("f-principal").value || null,
+          requires_customer_ai_disclosure: document.getElementById("f-disclosure").checked
+        };
+        const resp = await fetch("/api/quote/draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Request failed");
+        renderQuote(data);
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+        status.classList.add("hidden");
+      }
+    }
+
+    function basename(p) { return p ? p.split(/[\\/]/).pop() : ""; }
+
+    function renderQuote(data) {
+      lastQuoteId = data.quote_id;
+      document.getElementById("empty-state").classList.add("hidden");
+      document.getElementById("result-panel").classList.remove("hidden");
+      const gov = data.governance_report || {};
+      const ver = data.verification_scorecard || {};
+
+      const kpis = [
+        ["Routing & GP Floor", gov.routing_department || "Indoor Sales", `≥ ${gov.required_gp_floor_pct || 25}% GP`, "text-white"],
+        ["Data Isolation Tier", gov.data_tier?.includes("Tier_3") ? "Tier 3 Restricted Exec" : "Tier 2 Operational", "Pre-Intake + LLM Isolated", gov.data_tier?.includes("Tier_3") ? "text-rose-400" : "text-sky-400"],
+        ["Sizing Authority", gov.sizing_authority === "Principal_Confirmation_Recommended" ? "Principal Confirm" : "G&A Engineering", data.quote_id, "text-white"],
+        ["Release Status", gov.release_blocked ? "BLOCKED (Draft)" : "CLEAR TO SEND", `VER: ${ver.passed_count || 0}/${ver.total_count || 5} ${ver.overall_status || ""}`, gov.release_blocked ? "text-rose-400" : "text-emerald-400"]
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(([lbl, main, sub, cls]) => `
+        <div class="card rounded-xl p-3">
+          <div class="text-xs uppercase tracking-wide text-slate-400">${lbl}</div>
+          <div class="text-sm font-bold mt-1 ${cls}">${main}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${sub}</div>
+        </div>
+      `).join("");
+
+      // Downloads bar
+      const dlLinks = [];
+      if (data.pdf_path) dlLinks.push(`<a href="/api/proposals/download/${basename(data.pdf_path)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">📄 Customer Draft PDF</a>`);
+      if (data.internal_review_pdf_path) dlLinks.push(`<a href="/api/proposals/download/${basename(data.internal_review_pdf_path)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white">🛡️ Internal Review PDF</a>`);
+      if (data.costing_excel_path) dlLinks.push(`<a href="/api/excel/download/${basename(data.costing_excel_path)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">📊 Local Costing Excel (.xlsx)</a>`);
+      document.getElementById("downloads-bar").innerHTML = `<span class="text-xs font-semibold text-slate-300">Generated Deliverables (${data.quote_id}):</span><div class="flex flex-wrap gap-2">${dlLinks.join("")}</div>`;
+
+      // Alerts
+      const alerts = [];
+      if (gov.principal_cofunding_action) alerts.push(["border-rose-500 text-rose-300", "URGENT GM ACTION — PRINCIPAL CO-FUNDING", gov.principal_cofunding_action]);
+      if (gov.excluded_products?.length) alerts.push(["border-rose-500 text-rose-300", "PHYSICS-QUARANTINED SKUs (REMOVED BEFORE PRICING)", gov.excluded_products.map(p => p.product_code).join(", ")]);
+      for (const a of (gov.physics_alerts || [])) alerts.push([a.severity === "CRITICAL" ? "border-rose-500 text-rose-300" : "border-amber-500 text-amber-300", `[${a.severity}] ${a.rule_id} — ${a.title}`, a.message]);
+      for (const g of (gov.gm_approval_triggers || [])) alerts.push(["border-amber-500 text-amber-300", `GM GATE: ${g.gate_id} — ${g.name}`, g.reason]);
+      document.getElementById("alerts-container").innerHTML = alerts.map(([cls, t, b]) => `
+        <div class="card border-l-4 ${cls} rounded-r-xl p-3">
+          <div class="text-xs font-bold">${t}</div>
+          <div class="text-xs text-slate-200 mt-1">${b}</div>
+        </div>
+      `).join("");
+
+      // BOM
+      document.getElementById("res-bom").innerHTML = (data.matched_products || []).map(m => `
+        <li class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold font-mono text-white">${m.product_code}</div>
+          <div class="text-slate-400">${m.brand || "Principal"} · ${m.category || ""}</div>
+          <div class="text-slate-500 font-mono truncate">${m.source_file}</div>
+        </li>
+      `).join("") || `<li class="text-slate-400">No surviving SKUs — see Catalog Gap.</li>`;
+
+      // Scorecard
+      document.getElementById("res-ver-badge").textContent = `${ver.passed_count || 0}/${ver.total_count || 5} ${ver.overall_status || ""}`;
+      document.getElementById("res-ver-rows").innerHTML = (ver.checks || []).map(c => `
+        <tr>
+          <td class="py-1.5 pr-2 font-mono font-bold text-white">${c.check_id}</td>
+          <td class="py-1.5 pr-2 text-slate-400">${c.materiality}</td>
+          <td class="py-1.5 pr-2 font-bold ${c.status === 'PASS' ? 'text-emerald-400' : 'text-amber-400'}">${c.status}</td>
+          <td class="py-1.5 text-slate-300">${c.detail}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("res-sales").innerHTML = (gov.outdoor_sales_brief_card || []).map(q => `<li>${q}</li>`).join("") || `<li class="text-slate-400 list-none">Outdoor Sales context verified complete.</li>`;
+      document.getElementById("res-eng").innerHTML = (gov.engineering_clarifications || []).map(q => `<li>${q}</li>`).join("") || `<li class="text-slate-400 list-none">No open technical clarifications.</li>`;
+      document.getElementById("res-proposal").textContent = data.proposal_draft || "";
+      document.getElementById("res-disc-badge").textContent = data.customer_ai_disclosure_applied ? "Option C Customer Disclosure: INCLUDED" : "Option C Customer Disclosure: Internal Log Only";
+    }
+
+    async function submitSignoff() {
+      if (!lastQuoteId) return;
+      const r = await fetch("/api/quote/signoff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          quote_id: lastQuoteId,
+          signed_off_by: document.getElementById("s-by").value,
+          decision: document.getElementById("s-dec").value,
+          notes: document.getElementById("s-notes").value
+        })
+      });
+      if (r.ok) {
+        const msg = document.getElementById("s-msg");
+        msg.textContent = `Recorded sign-off for ${lastQuoteId} into data/quote_audit_log.csv.`;
+        msg.classList.remove("hidden");
+      }
+    }
+
+    async function loadExcelRegisters() {
+      const d = await (await fetch("/api/excel/registers")).json();
+      const el = document.getElementById("excel-summary");
+      el.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+            <div><div class="font-bold text-white">${d.rfq_register.filename}</div><div class="text-slate-400">${d.rfq_register.entries} RFQ entries logged</div></div>
+            ${d.rfq_register.exists ? `<a href="/api/excel/download/${d.rfq_register.filename}" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold">Download .xlsx</a>` : ""}
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+            <div><div class="font-bold text-white">${d.quotation_register.filename}</div><div class="text-slate-400">${d.quotation_register.entries} Quotes logged</div></div>
+            ${d.quotation_register.exists ? `<a href="/api/excel/download/${d.quotation_register.filename}" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold">Download .xlsx</a>` : ""}
+          </div>
+        </div>
+        <div class="font-bold text-slate-300 mb-2">Recent Local Tier-2/3 Costing Workbooks (with Live GP% &amp; GM-Gate Excel Formulas)</div>
+        <div class="flex flex-wrap gap-2">
+          ${(d.recent_costing_workbooks || []).map(f => `<a href="/api/excel/download/${f}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">📊 ${f}</a>`).join("") || "<span class='text-slate-500'>Run a quote first to generate a Costing workbook.</span>"}
+        </div>`;
+    }
+
+    async function loadSkills() {
+      const d = await (await fetch("/api/skills")).json();
+      document.getElementById("skills-list").innerHTML = (d.skills || []).map(s => `
+        <div class="card rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-sky-400 font-mono">${s.name}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">v${s.version} · ${s.path}</span>
+          </div>
+          <p class="text-xs text-slate-300">${s.description}</p>
+          <pre class="text-xs leading-relaxed whitespace-pre-wrap text-slate-400 bg-slate-950 p-3 rounded-lg border border-slate-800 max-h-96 overflow-y-auto">${s.body}</pre>
+        </div>
+      `).join("");
+    }
+
+    async function loadAuditLog() {
+      const d = await (await fetch("/api/quote/audit-log?limit=25")).json();
+      document.getElementById("audit-rows").innerHTML = (d.entries || []).map(r => `
+        <tr>
+          <td class="py-1.5 pr-3 font-mono text-slate-400">${r.timestamp_utc}</td>
+          <td class="py-1.5 pr-3 font-mono font-semibold text-white">${r.quote_id}</td>
+          <td class="py-1.5 pr-3">${r.event_type}</td>
+          <td class="py-1.5 pr-3">${r.project_name || r.signoff_notes || ""}</td>
+          <td class="py-1.5 pr-3">${r.routing_department}</td>
+          <td class="py-1.5 pr-3 text-emerald-400 font-semibold">${r.ver_score}</td>
+          <td class="py-1.5 font-mono">${r.human_signoff_status} ${r.signed_off_by ? '(' + r.signed_off_by + ')' : ''}</td>
+        </tr>
+      `).join("");
+    }
+
+    checkHealth();
+  </script>
+</body>
+</html>

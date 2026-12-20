@@ -15,6 +15,7 @@ from agents.solution_design import SolutionDesignAgent
 from app.core.config import Settings
 from app.models.schemas import DraftQuoteResponse, QuoteRequest
 from app.services.audit_log import AuditLogService
+from app.services.excel_workflows import ExcelWorkflowService
 from app.services.llm import GrokClient
 from app.services.ontology_engine import OntologyEngine
 from app.services.pricing import PricingService
@@ -28,10 +29,10 @@ class QuoteOrchestrator:
     """
     End-to-end SI-OS Ontology-governed quote flow:
       intake → pre-RAG physics query expansion → RAG match
-      → physics quarantine → local pricing (Tier 2/3)
-      → Ontology governance & Tier-1 sanitization barrier
+      → Layer 1 discipline gate → physics quarantine → Layer 2 Tier-1 BOM curator
+      → local pricing (Tier 2/3) → Ontology governance & Tier-1 sanitization barrier
       → solution design (Tier 1 only) → proposal draft (Tier 1 only)
-      → VER-01..VER-05 verification scorecard → dual PDFs → audit log
+      → VER-01..VER-05 scorecard → dual PDFs → local Excel costing & registers → audit log
     """
 
     def __init__(
@@ -43,7 +44,9 @@ class QuoteOrchestrator:
         ontology: OntologyEngine | None = None,
         verifier: VerificationService | None = None,
         audit_log: AuditLogService | None = None,
+        excel_workflows: ExcelWorkflowService | None = None,
         enable_audit_log: bool = True,
+        enable_excel_workflows: bool = True,
     ):
         from app.core.config import get_settings
 
@@ -54,6 +57,9 @@ class QuoteOrchestrator:
         self.ontology = ontology or OntologyEngine(self.settings.ontology_dir)
         self.verifier = verifier or VerificationService()
         self.audit_log = audit_log or (AuditLogService() if enable_audit_log else None)
+        self.excel_workflows = excel_workflows or (
+            ExcelWorkflowService() if enable_excel_workflows else None
+        )
 
         self.intake = RequirementsIntakeAgent(self.settings, self.llm)
         self.matching = ProductMatchingAgent(self.settings, self.llm, self.rag)
@@ -237,6 +243,8 @@ class QuoteOrchestrator:
             currency=context.get("currency", "SGD"),
             pdf_path=None,
             internal_review_pdf_path=None,
+            costing_excel_path=None,
+            customer_ai_disclosure_applied=bool(request.requires_customer_ai_disclosure),
             governance_report=governance_report,
             verification_scorecard=None,
             metadata=response_metadata,
@@ -249,7 +257,7 @@ class QuoteOrchestrator:
             internal_costing=internal_costing,
         )
 
-        # Phase E: Generate clean Customer-Ready Draft PDF + separate Internal Review Sheet PDF
+        # Phase E1: Generate clean Customer-Ready Draft PDF + separate Internal Review Sheet PDF
         if request.generate_pdf:
             from app.services.pdf_proposal import (
                 generate_internal_review_pdf,
@@ -270,6 +278,16 @@ class QuoteOrchestrator:
             )
             response.pdf_path = str(customer_pdf)
             response.internal_review_pdf_path = str(internal_pdf)
+
+        # Phase E2: Local Tier-2/3 Excel Workflows (Costing sheet + RFQ-Reg + Quotation-List)
+        if self.excel_workflows is not None and request.generate_excel_costing:
+            try:
+                costing_path = self.excel_workflows.generate_costing_workbook(request, response)
+                response.costing_excel_path = str(costing_path)
+                self.excel_workflows.append_rfq_register(request, response)
+                self.excel_workflows.append_quotation_register(request, response)
+            except OSError as exc:
+                logger.warning("Excel workflow generation skipped due to I/O error: %s", exc)
 
         # Phase F: Append Tier-safe audit row to persistent CSV audit log
         if self.audit_log is not None:

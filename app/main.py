@@ -5,18 +5,21 @@ Run with:
   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from app.api.routes import datasheets, quote
-from app.core.config import get_settings
+from app.core.config import PROJECT_ROOT, get_settings
 
 settings = get_settings()
 
 app = FastAPI(
     title="Gauging SI-OS API",
     description="Gauging & Automation — SI-OS ontology-governed multi-agent quotation backend",
-    version="0.2.0",
+    version="0.4.0",
 )
 
 app.add_middleware(
@@ -45,6 +48,14 @@ def startup_index_datasheets():
 def root():
     return {
         "service": "Gauging SI-OS",
+        "cockpit": "/cockpit",
         "docs": "/docs",
         "health": "/api/health",
     }
+
+
+@app.get("/cockpit")
+def sios_cockpit():
+    """Serve the live sleek dark-mode Tailwind SI-OS Governance & Quotation Cockpit."""
+    cockpit_file = PROJECT_ROOT / "app" / "static" / "cockpit.html"
+    return FileResponse(str(cockpit_file), media_type="text/html")

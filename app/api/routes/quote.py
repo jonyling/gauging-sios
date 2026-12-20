@@ -89,6 +89,43 @@ def download_proposal_pdf(filename: str, settings=Depends(get_settings_dep)):
     return FileResponse(path=str(target), media_type="application/pdf", filename=safe_name)
 
 
+@router.get("/excel/registers")
+def get_excel_registers():
+    """Return live status of G&A's local Excel workflow registers and Costing workbooks."""
+    from app.services.excel_workflows import ExcelWorkflowService
+
+    return ExcelWorkflowService().summarize_registers()
+
+
+@router.get("/excel/download/{filename}")
+def download_excel_workbook(filename: str):
+    """Safely download a local Tier-2/3 Excel Costing workbook or register."""
+    from app.services.excel_workflows import ExcelWorkflowService
+
+    safe_name = Path(filename).name
+    if safe_name != filename or not safe_name.lower().endswith(".xlsx"):
+        raise HTTPException(status_code=400, detail="Invalid Excel filename")
+    svc = ExcelWorkflowService()
+    target = (svc.workflows_dir / safe_name).resolve()
+    base = svc.workflows_dir.resolve()
+    if not str(target).startswith(str(base)) or not target.exists():
+        raise HTTPException(status_code=404, detail="Excel file not found")
+    return FileResponse(
+        path=str(target),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=safe_name,
+    )
+
+
+@router.get("/skills")
+def get_sios_skills():
+    """Return portable G&A SI-OS Agent Skills loaded from skills/*/SKILL.md."""
+    from app.services.skills_loader import list_sios_skills
+
+    skills = list_sios_skills()
+    return {"count": len(skills), "skills": skills}
+
+
 @router.post("/rag/reindex")
 def reindex_datasheets(rag: RAGService = Depends(get_rag_service)):
     """Rebuild vector index from data/datasheets/."""

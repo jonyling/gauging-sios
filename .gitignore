@@ -12,6 +12,7 @@ data/proposals/golden_benchmarks/benchmark_results.json
 data/discovered_pdf_urls.json
 data/harvest_report_latest.json
 data/quote_audit_log.csv
+data/excel_workflows/*.xlsx
 *.egg-info/
 dist/
 build/

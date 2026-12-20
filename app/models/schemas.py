@@ -56,6 +56,14 @@ class QuoteRequest(BaseModel):
         default=None,
         description="Optional principal name for GM co-funding / special price negotiation (e.g., Emerson)",
     )
+    requires_customer_ai_disclosure: bool = Field(
+        default=False,
+        description="Option C AI Disclosure: set True by GM/Outdoor Sales only when client tender/NDA requires disclosure",
+    )
+    generate_excel_costing: bool = Field(
+        default=True,
+        description="Generate local Tier-2/3 Costing_Customer_YYYYMMDD.xlsx and update RFQ/Quotation registers",
+    )
 
 
 class StructuredRequirements(BaseModel):
@@ -187,6 +195,8 @@ class DraftQuoteResponse(BaseModel):
     currency: str = "SGD"
     pdf_path: str | None = None
     internal_review_pdf_path: str | None = None
+    costing_excel_path: str | None = None
+    customer_ai_disclosure_applied: bool = False
     governance_report: OntologyGovernanceReport | None = None
     verification_scorecard: VerificationScorecard | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)

@@ -18,11 +18,40 @@ from app.models.schemas import DraftQuoteResponse
 
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 _CODE_RE = re.compile(r"`([^`]+)`")
+_LATEX_INLINE_RE = re.compile(r"\$([^$\n]{1,60})\$")
+
+CUSTOMER_AI_DISCLOSURE_FOOTER = (
+    "Disclosure: Internal engineering decision-support software was used to assist "
+    "document preparation; all technical selections, sizing, and commercial terms have "
+    "been reviewed and approved by Gauging & Automation Pte Ltd engineering personnel."
+)
+
+
+def _clean_latex_expr(expr: str) -> str:
+    """Convert common LLM LaTeX physics/chemistry fragments to crisp plain Unicode."""
+    s = expr
+    replacements = (
+        (r"\ge", ">="),
+        (r"\le", "<="),
+        (r"\Delta", "d"),
+        (r"\mu", "u"),
+        (r"\,", " "),
+        (r"\text{", ""),
+        ("}", ""),
+        ("NH_3", "NH3"),
+        ("c_p", "cp"),
+        ("m^3", "m3"),
+    )
+    for src, dst in replacements:
+        s = s.replace(src, dst)
+    s = s.replace("_", "").replace("^", "")
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _safe_inline_markup(text: str) -> str:
-    """Escape XML entities (e.g. '&' -> '&amp;') and convert simple Markdown bold/code cleanly."""
-    escaped = escape(text)
+    """Clean LaTeX fragments, escape XML entities, and convert simple Markdown bold/code."""
+    cleaned = _LATEX_INLINE_RE.sub(lambda m: _clean_latex_expr(m.group(1)), text)
+    escaped = escape(cleaned)
     escaped = _BOLD_RE.sub(r"<b>\1</b>", escaped)
     escaped = _CODE_RE.sub(r'<font name="Courier">\1</font>', escaped)
     return escaped
@@ -92,7 +121,8 @@ def generate_proposal_pdf(
     settings.proposals_dir.mkdir(parents=True, exist_ok=True)
     safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in project_name)[:40]
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = settings.proposals_dir / f"proposal_{safe_name}_{stamp}.pdf"
+    token = (quote.quote_id.split("-")[-1] if quote.quote_id else "DRAFT")[:6]
+    out_path = settings.proposals_dir / f"proposal_{safe_name}_{stamp}_{token}.pdf"
 
     doc = SimpleDocTemplate(str(out_path), pagesize=A4, topMargin=1.8 * cm, bottomMargin=1.8 * cm)
     styles = getSampleStyleSheet()
@@ -196,6 +226,20 @@ def generate_proposal_pdf(
     story.append(Paragraph("<b>Proposal Narrative &amp; Technical Scope</b>", styles["Heading2"]))
     story.extend(_markdown_to_flowables(quote.proposal_draft, styles))
 
+    if quote.customer_ai_disclosure_applied:
+        story.append(Spacer(1, 0.35 * cm))
+        disc_style = ParagraphStyle(
+            "AIDisclosureFooter",
+            parent=styles["Normal"],
+            fontSize=8,
+            leading=11,
+            textColor=colors.HexColor("#4a5568"),
+            borderColor=colors.HexColor("#cbd5e0"),
+            borderWidth=0.5,
+            borderPadding=5,
+        )
+        story.append(Paragraph(_safe_inline_markup(CUSTOMER_AI_DISCLOSURE_FOOTER), disc_style))
+
     doc.build(story)
     return out_path
 
@@ -210,7 +254,8 @@ def generate_internal_review_pdf(
     settings.proposals_dir.mkdir(parents=True, exist_ok=True)
     safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in project_name)[:40]
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = settings.proposals_dir / f"internal_review_{safe_name}_{stamp}.pdf"
+    token = (quote.quote_id.split("-")[-1] if quote.quote_id else "DRAFT")[:6]
+    out_path = settings.proposals_dir / f"internal_review_{safe_name}_{stamp}_{token}.pdf"
 
     doc = SimpleDocTemplate(str(out_path), pagesize=A4, topMargin=1.6 * cm, bottomMargin=1.6 * cm)
     styles = getSampleStyleSheet()
