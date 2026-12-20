@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # LLM Providers (Google Gemini or xAI Grok via OpenAI-compatible API)
     gemini_api_key: str = ""
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # xAI / Grok
     xai_api_key: str = ""
