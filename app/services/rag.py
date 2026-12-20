@@ -83,14 +83,41 @@ class RAGService:
         return chunks
 
     def _guess_product_code(self, filename: str) -> str:
-        """Extract model code from filename (SUP-P300, PD8-6000, PD6928, GS8532-EX, etc.)."""
+        """Extract clean instrumentation model code from filename."""
         base = Path(filename).stem
         # Strip leading timestamp prefix from GA attachment_files downloads
         base = re.sub(r"^\d{10,}_", "", base)
+        lower = base.lower()
+
+        # Canonical flagship mappings (avoid ugly truncated filenames in BOM tables)
+        canonical_map: tuple[tuple[str, str], ...] = (
+            ("rosemount_5900s_2410", "ROSEMOUNT-5900S-2410"),
+            ("contrec_212", "CONTREC-212"),
+            ("contrec_415", "CONTREC-415"),
+            ("boppreuther_coriolis_fmd", "BOPP-FMD-CORIOLIS"),
+            ("boppreuther_oval_wheel_meter_oi", "BOPP-OI-OVAL-WHEEL"),
+            ("boppreuther_oval_wheel_meter_oap", "BOPP-OAP-OVAL-WHEEL"),
+            ("boppreuther_oval_wheel_flowal_plus", "BOPP-FLOWAL-PLUS"),
+            ("sitrans_fc_coriolis", "SITRANS-FC-CORIOLIS"),
+            ("sitransp_p320_p420", "SITRANS-P320-P420"),
+            ("p320p420", "SITRANS-P320-P420"),
+            ("sitrans_th_tr_tf", "SITRANS-TH-TR-TF"),
+            ("berthold_lb480_density", "BERTHOLD-LB480-DENSITY"),
+            ("berthold_lb480_level", "BERTHOLD-LB480-LEVEL"),
+            ("berthold_inlinesens_lb4700", "BERTHOLD-LB4700-DENSITY"),
+            ("berthold_lb470", "BERTHOLD-LB470-LEVEL"),
+            ("berthold_lb472", "BERTHOLD-LB472-FLOW"),
+            ("ps2hart", "SIPART-PS2"),
+        )
+        for token, code in canonical_map:
+            if token in lower:
+                return code
+
         patterns = [
             r"(SUP-[A-Z0-9-]+)",
             r"(PD\d-\d{3,4}[A-Z0-9]*)",
             r"(PD\d{3,4}[A-Z0-9-]*)",
+            r"(SITRANS[\s_-]+(?:LG|LR|LU|FM|FC|FX|P|T)[A-Z0-9]{2,6})",
             r"(SITRANS-[A-Z0-9\s-]+)",
             r"(GS\d{4}-?EX)",
             r"(CZLB[A-Z0-9-]*)",
@@ -103,7 +130,7 @@ class RAGService:
         for pat in patterns:
             m = re.search(pat, upper, re.I)
             if m:
-                return re.sub(r"\s+", "-", m.group(1).strip())[:40]
+                return re.sub(r"[\s_]+", "-", m.group(1).strip())[:40]
         return base[:48]
 
     _NON_PRODUCT_MARKERS: tuple[str, ...] = (
@@ -122,10 +149,23 @@ class RAGService:
         "MEASURE FLOW RATE WITH LEVEL SENSORS",
         "ENGINEER'S GUIDE",
         "APPLICATION NOTE",
+        "CASE STUDY",
+        "CASE_STUDY",
+        "FLYER",
+        "ONE-STOP-SHOP",
+        "ONE_STOP_SHOP",
+        "PRODUCT_INFORMATION",
+        "PRODUCT INFORMATION",
+        "FI01_US_KAP",
+        "FI01_EN_KAP",
+        "43-TV-25",
+        "WT10_US",
+        "_APPLICATIONS_",
+        "COMMUNICATION WITH FLUIDWELL",
     )
 
     def _is_product_datasheet(self, path: Path) -> bool:
-        """Skip index files, standards guides, certificates, and app notes."""
+        """Skip index files, standards guides, certificates, case studies, flyers, and app notes."""
         name = path.stem.upper()
         if any(marker in name for marker in self._NON_PRODUCT_MARKERS):
             return False
@@ -317,6 +357,8 @@ class RAGService:
             ("sitrans", "Siemens"),
             ("siemens", "Siemens"),
             ("sipart", "Siemens"),
+            ("ps2hart", "Siemens"),
+            ("p320p420", "Siemens"),
             ("rosemount", "Emerson Rosemount"),
             ("emerson", "Emerson Rosemount"),
             ("contrec", "Contrec"),
@@ -338,6 +380,44 @@ class RAGService:
             if token in joined:
                 return brand
         return ""
+
+    @staticmethod
+    def _infer_category(path: Path, excerpt: str = "") -> str:
+        """Classify a datasheet into its primary instrumentation discipline."""
+        name = path.stem.lower()
+        text = f"{name} {excerpt[:250].lower()}"
+        if any(k in name for k in ("ps2hart", "sipart", "positioner", "actuator")):
+            return "Valve Positioner"
+        if any(k in name for k in ("srec_", "recorder")):
+            return "Recorder / Misc"
+        if any(k in name for k in ("5900s", "2410", "tank_gauging", "tank gauging", "tankradar")):
+            return "Tank Gauging"
+        if any(k in name for k in ("lb480_density", "lb4700", "inlinesens", "nucleonic")):
+            return "Density / Nucleonic"
+        if any(k in name for k in ("contrec", "heat_btu", "flow_computer", "fluidwell")):
+            return "Flow Computer / BTU"
+        if any(k in name for k in ("coriolis", "oval_wheel", "oval wheel", "fmd", "sitrans_fc", "lb472", "mag_5", "mag5", "mag_1", "mag_3", "ultrasonic", "vortex", "turbine", "flowmeter", "flow_meter")):
+            return "Flow"
+        if any(k in name for k in ("lg240", "lg250", "lg270", "lr1", "lr2", "lr5", "lu1", "lu2", "lb480_level", "lb470", "level_switch", "level_manual", "level_transmitter", "probe", "radar_level", "hitrol")):
+            return "Level"
+        if any(k in name for k in ("multivariable", "multi-variable", "3051smv")):
+            return "Multi-Variable"
+        if any(k in name for k in ("p320", "p420", "p300", "p500", "p200", "pressure_transmitter", "pressure_gauge", "pressure_switch", "pressure_sensor", "pt10-series")):
+            return "Pressure"
+        if any(k in name for k in ("sitrans_th", "sitrans_tr", "sitrans_tf", "temperature", "rtd", "thermocouple")):
+            return "Temperature"
+        if any(k in name for k in ("pd6", "pd7", "pd8", "pd9", "protex", "provu", "sabre", "consolidator")):
+            return "Panel Indicator"
+        # Fallback to excerpt cues
+        if "guided wave radar" in text or "level transmitter" in text:
+            return "Level"
+        if "pressure transmitter" in text:
+            return "Pressure"
+        if "temperature transmitter" in text:
+            return "Temperature"
+        if "flow meter" in text or "mass flow" in text:
+            return "Flow"
+        return "General Instrumentation"
 
     def _keyword_fallback(self, query: str, top_k: int) -> list[ProductMatch]:
         """Fast stopword-filtered, title-boosted keyword search using cached word sets."""
@@ -373,21 +453,28 @@ class RAGService:
             scored.append((min(weighted, 1.0), path, excerpt))
 
         scored.sort(key=lambda x: x[0], reverse=True)
-        out = []
-        for score, path, excerpt in scored[:top_k]:
-            rel = str(path.relative_to(self.datasheets_dir))
+        out: list[ProductMatch] = []
+        seen_codes: set[str] = set()
+        for score, path, excerpt in scored:
             code = self._guess_product_code(path.name)
+            if code in seen_codes:
+                continue
+            seen_codes.add(code)
+            rel = str(path.relative_to(self.datasheets_dir))
             out.append(
                 ProductMatch(
                     product_code=code,
                     title=path.stem.replace("_", " "),
                     brand=self._infer_brand(path),
+                    category=self._infer_category(path, excerpt),
                     relevance_score=round(score, 4),
                     excerpt=excerpt,
                     source_file=rel,
                 )
             )
-        return out
+            if len(out) >= max(top_k * 2, 12):
+                break
+        return out[: max(top_k * 2, 12)]
 
     def format_context_for_llm(self, matches: list[ProductMatch], max_chars: int = 6000) -> str:
         """Build datasheet-grounded context block for downstream agents."""

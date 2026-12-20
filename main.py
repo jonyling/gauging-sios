@@ -76,12 +76,17 @@ with st.sidebar:
     )
 
     if health:
-        st.success("API connected")
+        llm_badge = (
+            f"{health.get('llm_model', 'offline')} ({health.get('llm_provider', 'Offline')})"
+            if health.get("llm_configured")
+            else "Offline Fallback (No API Key)"
+        )
+        st.success(f"API connected · LLM: **{llm_badge}**")
         if health.get("rag_index_stale"):
             st.warning(
                 f"RAG index is **stale** ({health.get('datasheet_count', 0)} files, "
                 f"{health.get('rag_chunks_indexed', 0)} chunks indexed). "
-                "Running stopword-filtered keyword search fallback."
+                "Running discipline-filtered keyword search + LLM BOM curation."
             )
         else:
             st.caption(

@@ -207,6 +207,8 @@ class HumanSignoffRequest(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     llm_configured: bool
+    llm_provider: str = "None (Offline Fallback)"
+    llm_model: str = "offline-template"
     hermes_enabled: bool
     datasheet_count: int
     price_list_count: int

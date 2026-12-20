@@ -67,8 +67,65 @@ class QuoteOrchestrator:
         token = uuid.uuid4().hex[:6].upper()
         return f"GA-SIOS-{stamp}-{token}"
 
+    def _curate_bom_with_llm(
+        self,
+        redacted_requirements: str,
+        project_name: str,
+        candidates: list,
+    ) -> list:
+        """Layer 2 Tier-1 Engineering BOM Curator (never sees Tier 2/3 costing data).
+
+        Uses the active LLM as a senior process instrumentation engineer to prune
+        redundant manuals or tangentially related datasheets down to the 1-4 most
+        fit-for-purpose instruments. Fails open cleanly if LLM is unavailable or
+        returns empty JSON (preserving deterministic test behavior).
+        """
+        if not self.llm.available or len(candidates) <= 1:
+            return candidates
+
+        catalog_lines = "\n".join(
+            f"- code={m.product_code} | brand={m.brand or 'Unknown'} | "
+            f"category={m.category or 'Unknown'} | title={m.title} | "
+            f"excerpt={m.excerpt[:180]}"
+            for m in candidates
+        )
+        system = (
+            "You are a Senior Process Instrumentation & Automation Engineer in Singapore. "
+            "Review candidate datasheets retrieved by keyword search for an RFQ and select "
+            "ONLY the genuinely fit-for-purpose product codes (1 to 4 max) for the actual "
+            "measurement application. Reject wrong measurement disciplines (e.g., never select "
+            "a level probe for a pressure+temperature RFQ, never select a valve positioner for "
+            "a BTU audit, never select a panel display as a primary flowmeter). "
+            'Return strict JSON: {"selected_codes": ["CODE1", ...], "engineering_note": "..."}'
+        )
+        user = (
+            f"Project: {project_name}\n"
+            f"Redacted Technical Requirements:\n{redacted_requirements}\n\n"
+            f"Candidate Datasheets:\n{catalog_lines}\n\n"
+            "Select the 1 to 4 best-fit product codes from the candidate list above."
+        )
+        result = self.llm.chat_json(system, user)
+        selected = result.get("selected_codes") if isinstance(result, dict) else None
+        if not isinstance(selected, list) or not selected:
+            return candidates
+
+        wanted = {str(c).strip() for c in selected}
+        curated = [m for m in candidates if m.product_code in wanted]
+        if curated:
+            logger.info(
+                "Layer 2 LLM BOM curator narrowed %d -> %d SKU(s): %s",
+                len(candidates),
+                len(curated),
+                [m.product_code for m in curated],
+            )
+            return curated
+        return candidates
+
     def run(self, request: QuoteRequest) -> DraftQuoteResponse:
         quote_id = self._new_quote_id()
+        redacted_requirements = self.ontology.redact_internal_commercial_text(
+            request.requirements_text
+        )
         context: dict[str, Any] = {
             "quote_id": quote_id,
             "requirements_text": request.requirements_text,
@@ -77,16 +134,18 @@ class QuoteOrchestrator:
             "project_name": request.project_name,
             "include_pricing": request.include_pricing,
             "is_special_project_discount": request.is_special_project_discount,
-            "metadata": {"engine": "hermes" if self.settings.hermes_enabled else "sequential"},
+            "metadata": {
+                "engine": "hermes" if self.settings.hermes_enabled else "sequential",
+                "llm_provider": self.settings.active_llm_provider,
+                "llm_model": self.settings.active_llm_model,
+            },
         }
 
         # Phase A0: Intake (redact any internal margin/discount notes BEFORE calling LLM intake!)
         logger.info("Running agent: %s", self.intake.name)
         intake_context = {
             **context,
-            "requirements_text": self.ontology.redact_internal_commercial_text(
-                request.requirements_text
-            ),
+            "requirements_text": redacted_requirements,
         }
         context.update(self.intake.run(intake_context))
 
@@ -101,16 +160,28 @@ class QuoteOrchestrator:
         logger.info("Running agent: %s", self.matching.name)
         context.update(self.matching.run(context))
 
-        # Phase A2: Pre-Pricing Physics Quarantine (remove physically invalid SKUs before costing!)
+        # Phase A2a: Layer 1 Deterministic Instrumentation Discipline Filter
         raw_matches = context.get("matched_products", [])
+        discipline_matches, _off_category = self.ontology.filter_by_instrument_discipline(
+            request, raw_matches
+        )
+
+        # Phase A2b: Pre-Pricing Physics Quarantine (remove physically invalid SKUs before costing!)
         surviving_matches, excluded_matches, physics_alerts, cross_principal_note = (
             self.ontology.quarantine_physics_excluded_matches(
-                request.requirements_text, raw_matches
+                request.requirements_text, discipline_matches
             )
         )
+
+        # Phase A2c: Layer 2 Tier-1 LLM Engineering BOM Curation (redacted Tier-1 text only!)
+        surviving_matches = self._curate_bom_with_llm(
+            redacted_requirements=redacted_requirements,
+            project_name=request.project_name,
+            candidates=surviving_matches,
+        )
+
         context["matched_products"] = surviving_matches
-        if excluded_matches:
-            context["rag_context"] = self.rag.format_context_for_llm(surviving_matches)
+        context["rag_context"] = self.rag.format_context_for_llm(surviving_matches)
 
         # Phase A3: Deterministic local pricing (only on surviving, physically valid SKUs)
         logger.info("Running agent: %s", self.pricing_agent.name)

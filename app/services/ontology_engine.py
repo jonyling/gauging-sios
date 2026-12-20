@@ -393,7 +393,7 @@ class OntologyEngine:
         if any(k in combined for k in ("supply quality", "vary", "density", "berthold", "nucleonic", "radioactive", "gamma")):
             terms.extend(["berthold", "lb480", "density", "inlinesens"])
         if any(k in combined for k in ("multi-variable", "multivariable", "pressure + temperature", "pressure and temperature")):
-            terms.extend(["sitrans", "p320", "p420", "pressure", "transmitter", "sup-p300"])
+            terms.extend(["sitrans", "p320", "p420", "pressure", "transmitter", "sitrans_th", "temperature", "sup-p300"])
 
         # Deduplicate while preserving deterministic order
         seen: set[str] = set()
@@ -403,6 +403,56 @@ class OntologyEngine:
                 seen.add(t)
                 unique_terms.append(t)
         return unique_terms
+
+    @staticmethod
+    def filter_by_instrument_discipline(
+        request: QuoteRequest,
+        matched_products: list[ProductMatch],
+    ) -> tuple[list[ProductMatch], list[ProductMatch]]:
+        """Layer 1 Deterministic Instrumentation Discipline Gate.
+
+        Prevents wrong-discipline instruments (e.g., Guided-Wave Radar Level probes
+        in a Pressure+Temperature RFQ, or Valve Positioners / Panel Displays in a
+        BTU Audit or Tank Gauging RFQ) from polluting the BOM.
+        """
+        if not matched_products:
+            return [], []
+
+        lower = f"{request.project_name} {request.requirements_text}".lower()
+        allowed: set[str] | None = None
+
+        if any(k in lower for k in ("multi-variable", "multivariable", "pressure + temperature", "pressure and temperature")):
+            allowed = {"Multi-Variable", "Pressure", "Temperature"}
+        elif any(k in lower for k in ("btu", "thermal verification", "heat calculator")):
+            allowed = {"Flow Computer / BTU", "Flow", "Temperature"}
+        elif any(k in lower for k in ("tank gauging", "10 tanks", "ammonia")):
+            allowed = {"Tank Gauging", "Level", "Density / Nucleonic", "Flow"}
+        elif any(k in lower for k in ("flowmetering", "flow metering", "flowmeter", "flow meter")):
+            allowed = {"Flow", "Flow Computer / BTU", "Panel Meter"}
+
+        if allowed is None:
+            return matched_products, []
+
+        kept: list[ProductMatch] = []
+        rejected: list[ProductMatch] = []
+        for m in matched_products:
+            cat = (m.category or "").strip()
+            # Backward-compatible: if a stub/test match left category empty, keep it unless filename screams mismatch
+            if not cat:
+                kept.append(m)
+            elif cat in allowed:
+                kept.append(m)
+            else:
+                rejected.append(m)
+
+        # Safety: if everything had a category and got rejected, return empty so Catalog Gap catches it honestly
+        if rejected:
+            logger.info(
+                "Layer 1 discipline filter removed %d off-category candidate(s): %s",
+                len(rejected),
+                [(p.product_code, p.category) for p in rejected],
+            )
+        return kept, rejected
 
     @staticmethod
     def detect_system_scope_components(request: QuoteRequest) -> list[str]:

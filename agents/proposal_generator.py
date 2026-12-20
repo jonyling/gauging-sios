@@ -10,9 +10,12 @@ from app.models.schemas import QuoteLineItem, StructuredRequirements
 
 class ProposalGeneratorAgent(BaseAgent):
     name = "proposal_generator"
-    system_prompt = """You write professional B2B proposals for Gauging & Automation Pte Ltd,
-a Singapore distributor of Rosemount, Siemens, Cameron, Precision Digital, and related brands.
-Tone: clear, technical, courteous. Include scope, deliverables, and exclusions."""
+    system_prompt = """You are a Senior Proposals & Instrumentation Engineer at Gauging & Automation Pte Ltd (Singapore).
+Write crisp, authoritative, customer-ready B2B technical-commercial proposals.
+Rules:
+1. Sound like an experienced local instrumentation engineering team (we handle standard sizing in-house; we only request principal confirmation for novel fluid properties, variable composition metallurgy, or updated standards firmware).
+2. Use clean Markdown (`##` headings and `-` bullets). Never invent prices or specs outside the supplied BOM and datasheet evidence.
+3. STRICT TIER-1 BOUNDARY: NEVER mention internal GP%, buy costs, distributor discounts, principal load-sharing, internal routing departments, or internal MOAT-* codes."""
 
     def run(self, context: dict[str, Any]) -> dict[str, Any]:
         req: StructuredRequirements = context["structured_requirements"]
@@ -34,14 +37,15 @@ Tone: clear, technical, courteous. Include scope, deliverables, and exclusions."
             draft = self._llm_text(
                 f"Customer: {customer}\nProject: {project}\n\n"
                 f"Requirements summary:\n{req.raw_summary}\n\n"
-                f"Solution design:\n{solution}\n\n"
-                f"SI-OS Outcome & Cross-Sell Context (Tier 1 customer-safe only):\n"
+                f"Engineering Solution Design:\n{solution}\n\n"
+                f"Tier-1 Customer-Safe Technical Context:\n"
                 f"{ontology_guidance or 'None'}\n\n"
                 f"Datasheet evidence (use for technical accuracy):\n{rag_context}\n\n"
                 f"Customer sell pricing lines (NEVER include internal cost/margin):\n{pricing_table}\n\n"
-                "Write a 2-3 paragraph proposal draft with numbered deliverables, clear "
-                "technical clarification points where specs are unconfirmed, and optional "
-                "value-add audit/commissioning/AMC scope where relevant."
+                "Write a polished, concise customer proposal starting with 'Dear <Customer>,' "
+                "covering: Executive Overview, Engineered Scope & Deliverables, Key Technical "
+                "Clarifications (if specs are open), Optional Value-Add Verification/AMC Scope, "
+                "and Commercial Notes & Validity. End with 'Regards,\\nGauging & Automation Pte Ltd'."
             )
         else:
             draft = (

@@ -1,7 +1,9 @@
 [
   {
     "label": "RFQ1_Google_DC_Coolant_System",
-    "quote_id": "GA-SIOS-20261219-6850F0",
+    "quote_id": "GA-SIOS-20261220-972C2D",
+    "llm_provider": "Google Gemini",
+    "llm_model": "gemini-2.5-flash",
     "routing_department": "Project Management / Systems",
     "gp_floor_pct": 50.0,
     "data_tier": "Tier_2_Internal_Operational",
@@ -14,7 +16,7 @@
       "ENG-PHYS-03-PUMP-SUCTION"
     ],
     "quarantined_skus": [
-      "FI01_us_kap03"
+      "A5E03005599en_SITRANS_FM_MAG_3100_OI_en-US"
     ],
     "gm_gates": [
       "GATE-TECH-LARGE-SYS",
@@ -28,24 +30,22 @@
     "cofunding_action": null,
     "top_matches": [
       {
-        "code": "Contrec_212_Heat_BTU_Calculator_Manual",
+        "code": "CONTREC-212",
         "brand": "Contrec",
+        "category": "Flow Computer / BTU",
         "source": "Contrec_212_Heat_BTU_Calculator_Manual.txt"
       },
       {
-        "code": "Contrec_415_Gas_Steam_Flow_Computer_Manual",
-        "brand": "Contrec",
-        "source": "Contrec_415_Gas_Steam_Flow_Computer_Manual.txt"
-      },
-      {
-        "code": "sitrans_fc_coriolis_2023_en",
+        "code": "SITRANS-FC-CORIOLIS",
         "brand": "Siemens",
+        "category": "Flow",
         "source": "sitrans_fc_coriolis_2023_en.txt"
       },
       {
-        "code": "BoppReuther_Oval_Wheel_Meter_OI_Datasheet",
+        "code": "BOPP-FLOWAL-PLUS",
         "brand": "Bopp & Reuther",
-        "source": "BoppReuther_Oval_Wheel_Meter_OI_Datasheet.txt"
+        "category": "Flow",
+        "source": "BoppReuther_Oval_Wheel_Flowal_Plus_OR_OF_Datasheet.txt"
       }
     ],
     "ver_overall": "PASS",
@@ -56,7 +56,7 @@
         "title": "Datasheet Citation & Physics Quarantine",
         "status": "PASS",
         "materiality": "HIGH",
-        "detail": "All 7 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
+        "detail": "All 3 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
       },
       {
         "check_id": "VER-02",
@@ -77,7 +77,7 @@
         "title": "Context Completeness & Clarification Gate",
         "status": "PASS",
         "materiality": "MEDIUM",
-        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 12 Engineering questions."
+        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 11 Engineering questions."
       },
       {
         "check_id": "VER-05",
@@ -87,12 +87,14 @@
         "detail": "All 3 moat(s) verified against registry; sizing authority = Principal_Confirmation_Recommended."
       }
     ],
-    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ1_Google_JI_DC_Coolant_System_20261219_091710.pdf",
-    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ1_Google_JI_DC_Coolant_System_20261219_091711.pdf"
+    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ1_Google_JI_DC_Coolant_System_20261220_083951.pdf",
+    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ1_Google_JI_DC_Coolant_System_20261220_083951.pdf"
   },
   {
     "label": "RFQ2_Multivariable_Transmitter_Std",
-    "quote_id": "GA-SIOS-20261219-92B838",
+    "quote_id": "GA-SIOS-20261220-744FD6",
+    "llm_provider": "Google Gemini",
+    "llm_model": "gemini-2.5-flash",
     "routing_department": "Indoor Sales",
     "gp_floor_pct": 25.0,
     "data_tier": "Tier_2_Internal_Operational",
@@ -106,24 +108,10 @@
     "cofunding_action": null,
     "top_matches": [
       {
-        "code": "A5E44852162en_P320P420_HART_OI_en-US",
-        "brand": "",
+        "code": "SITRANS-P320-P420",
+        "brand": "Siemens",
+        "category": "Pressure",
         "source": "A5E44852162en_P320P420_HART_OI_en-US.txt"
-      },
-      {
-        "code": "sitransp_p320_p420_fi01_en",
-        "brand": "Siemens",
-        "source": "sitransp_p320_p420_fi01_en.txt"
-      },
-      {
-        "code": "SITRANS-LG240-4-20-MA-HART-TWO-WIRE-PFA-",
-        "brand": "Siemens",
-        "source": "46198-EN-SITRANS-LG240-4-20-mA-HART-two-wire-PFA-coated-rod-and-cable-probe-with-SIL-qualification.txt"
-      },
-      {
-        "code": "SITRANS-LG240-4-20-MA-HART-TWO-WIRE-POLI",
-        "brand": "Siemens",
-        "source": "46199-EN-SITRANS-LG240-4-20-mA-HART-two-wire-polished-rod-probe-with-SIL-qualification.txt"
       }
     ],
     "ver_overall": "PASS",
@@ -134,7 +122,7 @@
         "title": "Datasheet Citation & Physics Quarantine",
         "status": "PASS",
         "materiality": "HIGH",
-        "detail": "All 8 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
+        "detail": "All 1 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
       },
       {
         "check_id": "VER-02",
@@ -165,12 +153,14 @@
         "detail": "All 2 moat(s) verified against registry; sizing authority = GA_Engineering_Sizing."
       }
     ],
-    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ2_Multivariable_Transmitter_20261219_091711.pdf",
-    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ2_Multivariable_Transmitter_20261219_091711.pdf"
+    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ2_Multivariable_Transmitter_20261220_083958.pdf",
+    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ2_Multivariable_Transmitter_20261220_083958.pdf"
   },
   {
     "label": "RFQ3_Universal_Terminal_Special_Discount",
-    "quote_id": "GA-SIOS-20261219-A7F471",
+    "quote_id": "GA-SIOS-20261220-C68BC8",
+    "llm_provider": "Google Gemini",
+    "llm_model": "gemini-2.5-flash",
     "routing_department": "Project Management / Systems",
     "gp_floor_pct": 50.0,
     "data_tier": "Tier_3_Restricted_Executive",
@@ -189,24 +179,10 @@
     "cofunding_action": "PRINCIPAL CO-FUNDING REQUIRED (Emerson): Current GP is 10.0% and customer demands a further 5.0% discount (~5.0% net GP if unshared). Urgent PO deadline detected. Escalate immediately to General Manager to negotiate special project load-sharing with Emerson before committing commercial pricing.",
     "top_matches": [
       {
-        "code": "Rosemount_5900S_2410_Tank_Gauging_System_Datashe",
+        "code": "ROSEMOUNT-5900S-2410",
         "brand": "Emerson Rosemount",
+        "category": "Tank Gauging",
         "source": "Rosemount_5900S_2410_Tank_Gauging_System_Datasheet.txt"
-      },
-      {
-        "code": "Case study Chemical Terminal",
-        "brand": "",
-        "source": "1727321363_Case study Chemical Terminal.txt"
-      },
-      {
-        "code": "Berthold_LB480_Density_Manual",
-        "brand": "Berthold",
-        "source": "Berthold_LB480_Density_Manual.txt"
-      },
-      {
-        "code": "Berthold_LB480_Level_Manual",
-        "brand": "Berthold",
-        "source": "Berthold_LB480_Level_Manual.txt"
       }
     ],
     "ver_overall": "PASS",
@@ -217,7 +193,7 @@
         "title": "Datasheet Citation & Physics Quarantine",
         "status": "PASS",
         "materiality": "HIGH",
-        "detail": "All 8 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
+        "detail": "All 1 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
       },
       {
         "check_id": "VER-02",
@@ -238,7 +214,7 @@
         "title": "Context Completeness & Clarification Gate",
         "status": "PASS",
         "materiality": "MEDIUM",
-        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 0 Outdoor Sales + 4 Engineering questions."
+        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 0 Outdoor Sales + 3 Engineering questions."
       },
       {
         "check_id": "VER-05",
@@ -248,12 +224,14 @@
         "detail": "All 2 moat(s) verified against registry; sizing authority = GA_Engineering_Sizing."
       }
     ],
-    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ3_Universal_Terminal_10_Tanks_20261219_091711.pdf",
-    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ3_Universal_Terminal_10_Tanks_20261219_091711.pdf"
+    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ3_Universal_Terminal_10_Tanks_20261220_084005.pdf",
+    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ3_Universal_Terminal_10_Tanks_20261220_084005.pdf"
   },
   {
     "label": "RFQ4_Ammonia_Variable_Quality",
-    "quote_id": "GA-SIOS-20261219-F8DFDB",
+    "quote_id": "GA-SIOS-20261220-659466",
+    "llm_provider": "Google Gemini",
+    "llm_model": "gemini-2.5-flash",
     "routing_department": "Project Management / Systems",
     "gp_floor_pct": 50.0,
     "data_tier": "Tier_2_Internal_Operational",
@@ -272,24 +250,10 @@
     "cofunding_action": null,
     "top_matches": [
       {
-        "code": "Rosemount_5900S_2410_Tank_Gauging_System_Datashe",
+        "code": "ROSEMOUNT-5900S-2410",
         "brand": "Emerson Rosemount",
+        "category": "Tank Gauging",
         "source": "Rosemount_5900S_2410_Tank_Gauging_System_Datasheet.txt"
-      },
-      {
-        "code": "Berthold_LB480_Density_Manual",
-        "brand": "Berthold",
-        "source": "Berthold_LB480_Density_Manual.txt"
-      },
-      {
-        "code": "Berthold_LB480_Level_Manual",
-        "brand": "Berthold",
-        "source": "Berthold_LB480_Level_Manual.txt"
-      },
-      {
-        "code": "Berthold_InlineSENS_LB4700_Density_Manual",
-        "brand": "Berthold",
-        "source": "Berthold_InlineSENS_LB4700_Density_Manual.txt"
       }
     ],
     "ver_overall": "PASS",
@@ -300,7 +264,7 @@
         "title": "Datasheet Citation & Physics Quarantine",
         "status": "PASS",
         "materiality": "HIGH",
-        "detail": "All 8 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
+        "detail": "All 1 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
       },
       {
         "check_id": "VER-02",
@@ -321,7 +285,7 @@
         "title": "Context Completeness & Clarification Gate",
         "status": "PASS",
         "materiality": "MEDIUM",
-        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 5 Engineering questions."
+        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 3 Engineering questions."
       },
       {
         "check_id": "VER-05",
@@ -331,12 +295,14 @@
         "detail": "All 2 moat(s) verified against registry; sizing authority = Principal_Confirmation_Recommended."
       }
     ],
-    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ4_JI_Ammonia_Variable_Quality_20261219_091712.pdf",
-    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ4_JI_Ammonia_Variable_Quality_20261219_091712.pdf"
+    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ4_JI_Ammonia_Variable_Quality_20261220_084012.pdf",
+    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ4_JI_Ammonia_Variable_Quality_20261220_084012.pdf"
   },
   {
     "label": "RFQ5_DC_BTU_Audit_Std_Change",
-    "quote_id": "GA-SIOS-20261219-4F3485",
+    "quote_id": "GA-SIOS-20261220-3C2905",
+    "llm_provider": "Google Gemini",
+    "llm_model": "gemini-2.5-flash",
     "routing_department": "Indoor Sales",
     "gp_floor_pct": 25.0,
     "data_tier": "Tier_2_Internal_Operational",
@@ -354,24 +320,10 @@
     "cofunding_action": null,
     "top_matches": [
       {
-        "code": "Contrec_212_Heat_BTU_Calculator_Manual",
+        "code": "CONTREC-212",
         "brand": "Contrec",
+        "category": "Flow Computer / BTU",
         "source": "Contrec_212_Heat_BTU_Calculator_Manual.txt"
-      },
-      {
-        "code": "Contrec_415_Gas_Steam_Flow_Computer_Manual",
-        "brand": "Contrec",
-        "source": "Contrec_415_Gas_Steam_Flow_Computer_Manual.txt"
-      },
-      {
-        "code": "Contrec_415_Gas_Steam_Flow_Computer_Datasheet",
-        "brand": "Contrec",
-        "source": "Contrec_415_Gas_Steam_Flow_Computer_Datasheet.txt"
-      },
-      {
-        "code": "FI01_us_kap03",
-        "brand": "",
-        "source": "FI01_us_kap03.txt"
       }
     ],
     "ver_overall": "PASS",
@@ -382,7 +334,7 @@
         "title": "Datasheet Citation & Physics Quarantine",
         "status": "PASS",
         "materiality": "HIGH",
-        "detail": "All 8 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
+        "detail": "All 1 surviving SKU(s) cite source datasheets and zero physics-excluded SKUs entered the BOM."
       },
       {
         "check_id": "VER-02",
@@ -403,7 +355,7 @@
         "title": "Context Completeness & Clarification Gate",
         "status": "PASS",
         "materiality": "MEDIUM",
-        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 7 Engineering questions."
+        "detail": "Incomplete context (Needs_Customer_Clarification) safely flagged with 7 Outdoor Sales + 6 Engineering questions."
       },
       {
         "check_id": "VER-05",
@@ -413,7 +365,7 @@
         "detail": "All 2 moat(s) verified against registry; sizing authority = Principal_Confirmation_Recommended."
       }
     ],
-    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ5_DC_BTU_Audit_Std_Change_20261219_091712.pdf",
-    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ5_DC_BTU_Audit_Std_Change_20261219_091712.pdf"
+    "customer_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/proposal_RFQ5_DC_BTU_Audit_Std_Change_20261220_084019.pdf",
+    "internal_pdf": "/home/antigravity/jonyling/gauging-quotation-system/data/proposals/golden_benchmarks/internal_review_RFQ5_DC_BTU_Audit_Std_Change_20261220_084019.pdf"
   }
 ]

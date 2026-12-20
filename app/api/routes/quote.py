@@ -41,6 +41,8 @@ def health(
     return {
         "status": "ok",
         "llm_configured": settings.llm_available,
+        "llm_provider": settings.active_llm_provider,
+        "llm_model": settings.active_llm_model,
         "hermes_enabled": settings.hermes_enabled,
         "datasheet_count": len(files),
         "price_list_count": len(pricing.list_price_files()),

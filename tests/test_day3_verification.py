@@ -482,6 +482,33 @@ class TestDay3GoldenBenchmarks(unittest.TestCase):
         )
         self.assertIsNone(gov.catalog_gap_alert)
 
+    def test_layer1_discipline_filter_and_non_product_exclusions(self) -> None:
+        """Layer 1 blocks level probes from P+T RFQs, positioners from BTU audits, and flyers/case studies."""
+        from app.services.ontology_engine import OntologyEngine
+
+        rag = RAGService(self.settings)
+        self.assertFalse(rag._is_product_datasheet(Path("1727321363_Case study Chemical Terminal.txt")))
+        self.assertFalse(rag._is_product_datasheet(Path("1727321449_Rosemount flyer.txt")))
+        self.assertFalse(rag._is_product_datasheet(Path("One-Stop-Shop-en.txt")))
+        self.assertEqual(rag._guess_product_code("Rosemount_5900S_2410_Tank_Gauging_System_Datasheet.txt"), "ROSEMOUNT-5900S-2410")
+        self.assertEqual(rag._infer_category(Path("46200-EN-SITRANS-LG250-4-20-mA-HART.txt")), "Level")
+        self.assertEqual(rag._infer_category(Path("A5E00074631-AFen_PS2HART_OI_en-US.txt")), "Valve Positioner")
+
+        engine = OntologyEngine(self.settings.ontology_dir)
+        mv_req = QuoteRequest(
+            customer_name="Test Plant",
+            project_name="Multi-Variable Transmitter",
+            requirements_text="Supply 2x multi-variable transmitter (pressure + temperature), 0-16 bar, 4-20mA HART.",
+        )
+        candidates = [
+            ProductMatch(product_code="SITRANS-P320-P420", title="Pressure Transmitter", brand="Siemens", category="Pressure"),
+            ProductMatch(product_code="SITRANS-LG250", title="Guided Wave Radar Level", brand="Siemens", category="Level"),
+            ProductMatch(product_code="SIPART-PS2", title="Valve Positioner", brand="Siemens", category="Valve Positioner"),
+        ]
+        kept, rejected = engine.filter_by_instrument_discipline(mv_req, candidates)
+        self.assertEqual([m.product_code for m in kept], ["SITRANS-P320-P420"])
+        self.assertEqual({m.product_code for m in rejected}, {"SITRANS-LG250", "SIPART-PS2"})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    # LLM Providers (Google Gemini or xAI Grok via OpenAI-compatible API)
+    gemini_api_key: str = ""
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    gemini_model: str = "gemini-2.5-flash"
+
     # xAI / Grok
     xai_api_key: str = ""
     xai_base_url: str = "https://api.x.ai/v1"
@@ -48,8 +53,36 @@ class Settings(BaseSettings):
     company_website: str = "https://www.gauging.com.sg/"
 
     @property
+    def active_llm_provider(self) -> str:
+        if self.gemini_api_key.strip():
+            return "Google Gemini"
+        if self.xai_api_key.strip():
+            return "xAI Grok"
+        return "None (Offline Fallback)"
+
+    @property
+    def active_llm_api_key(self) -> str:
+        if self.gemini_api_key.strip():
+            return self.gemini_api_key.strip()
+        return self.xai_api_key.strip()
+
+    @property
+    def active_llm_base_url(self) -> str:
+        if self.gemini_api_key.strip():
+            return self.gemini_base_url
+        return self.xai_base_url
+
+    @property
+    def active_llm_model(self) -> str:
+        if self.gemini_api_key.strip():
+            return self.gemini_model
+        if self.xai_api_key.strip():
+            return self.xai_model
+        return "offline-template"
+
+    @property
     def llm_available(self) -> bool:
-        return bool(self.xai_api_key.strip())
+        return bool(self.active_llm_api_key)
 
 
 @lru_cache

@@ -116,7 +116,8 @@ def main() -> None:
     for old in out_dir.glob("*.pdf"):
         old.unlink()
 
-    settings = Settings(xai_api_key="", hermes_enabled=False, proposals_dir=out_dir)
+    settings = Settings(hermes_enabled=False, proposals_dir=out_dir)
+    print(f"Active LLM: {settings.active_llm_provider} / {settings.active_llm_model} (live={settings.llm_available})")
     rag = RAGService(settings)
     audit = AuditLogService()
     orchestrator = QuoteOrchestrator(settings=settings, rag=rag, audit_log=audit)
@@ -130,6 +131,8 @@ def main() -> None:
         row = {
             "label": label,
             "quote_id": res.quote_id,
+            "llm_provider": settings.active_llm_provider,
+            "llm_model": settings.active_llm_model,
             "routing_department": gov.routing_department,
             "gp_floor_pct": gov.required_gp_floor_pct,
             "data_tier": gov.data_tier,
@@ -142,8 +145,8 @@ def main() -> None:
             "system_components": gov.system_scope_components,
             "cofunding_action": gov.principal_cofunding_action,
             "top_matches": [
-                {"code": m.product_code, "brand": m.brand, "source": m.source_file}
-                for m in res.matched_products[:4]
+                {"code": m.product_code, "brand": m.brand, "category": m.category, "source": m.source_file}
+                for m in res.matched_products
             ],
             "ver_overall": ver.overall_status,
             "ver_score": f"{ver.passed_count}/{ver.total_count}",
@@ -155,7 +158,7 @@ def main() -> None:
         print(
             f"[{label}] quote_id={res.quote_id} | dept={gov.routing_department} | "
             f"sizing={gov.sizing_authority} | ver={ver.overall_status} ({ver.passed_count}/{ver.total_count}) | "
-            f"matches={[m.product_code for m in res.matched_products[:3]]}"
+            f"matches={[(m.product_code, m.category) for m in res.matched_products]}"
         )
 
     json_path = out_dir / "benchmark_results.json"
