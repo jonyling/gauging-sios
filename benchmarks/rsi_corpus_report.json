@@ -1,160 +1,185 @@
 {
   "mode": "rsi_closed_loop",
   "corpus_summary": {
-    "audited_at": "2026-12-21T07:41:55.251387+00:00",
+    "audited_at": "2026-12-21T08:33:35.213919+00:00",
     "target_clean_docs": 1000,
-    "total_pdfs_on_disk": 1136,
-    "valid_pdfs": 1136,
+    "total_pdfs_on_disk": 564,
+    "valid_pdfs": 564,
     "invalid_or_corrupt_pdfs": 0,
     "newly_extracted_txt": 0,
-    "non_technical_noise_filtered": 67,
-    "low_text_scanned_pdfs": 27,
-    "clean_verified_docs": 1045,
-    "target_reached": true,
+    "non_technical_noise_filtered": 43,
+    "low_text_scanned_pdfs": 17,
+    "clean_verified_docs": 507,
+    "target_reached": false,
     "scores": {
-      "volume_pct": 100.0,
-      "discipline_balance_pct": 74.5,
-      "workflow_balance_pct": 75.0,
-      "composite_rsi_score": 87.35
+      "volume_pct": 50.7,
+      "discipline_balance_pct": 49.8,
+      "workflow_balance_pct": 48.9,
+      "composite_rsi_score": 50.08
     },
     "by_discipline": {
-      "Flow": 115,
-      "Level": 90,
-      "Pressure": 38,
-      "Temperature": 27,
-      "Multi-Variable": 6,
-      "Flow Computer / BTU": 93,
-      "Tank Gauging": 16,
-      "Density / Nucleonic": 14,
-      "Valve / Positioner": 22,
-      "Analytical": 207,
-      "Safety / Ex / SIL": 82,
-      "Panel / Telemetry": 335
+      "Flow": 33,
+      "Level": 36,
+      "Pressure": 21,
+      "Temperature": 9,
+      "Multi-Variable": 4,
+      "Flow Computer / BTU": 29,
+      "Tank Gauging": 9,
+      "Density / Nucleonic": 8,
+      "Valve / Positioner": 11,
+      "Analytical": 170,
+      "Safety / Ex / SIL": 21,
+      "Panel / Telemetry": 156
     },
     "by_workflow": {
-      "Sales_Datasheet": 552,
-      "Service_Manual": 483,
-      "Project_Engineering_Guide": 10
+      "Sales_Datasheet": 282,
+      "Service_Manual": 218,
+      "Project_Engineering_Guide": 7
     },
     "discipline_gaps": [
       {
-        "discipline": "Pressure",
-        "current": 38,
-        "target": 120,
-        "deficit": 82,
-        "fill_pct": 31.7
-      },
-      {
         "discipline": "Temperature",
-        "current": 27,
+        "current": 9,
         "target": 80,
-        "deficit": 53,
-        "fill_pct": 33.8
+        "deficit": 71,
+        "fill_pct": 11.2
       },
       {
-        "discipline": "Multi-Variable",
-        "current": 6,
-        "target": 10,
-        "deficit": 4,
-        "fill_pct": 60.0
-      },
-      {
-        "discipline": "Tank Gauging",
-        "current": 16,
-        "target": 25,
-        "deficit": 9,
-        "fill_pct": 64.0
-      },
-      {
-        "discipline": "Level",
-        "current": 90,
-        "target": 140,
-        "deficit": 50,
-        "fill_pct": 64.3
-      },
-      {
-        "discipline": "Density / Nucleonic",
-        "current": 14,
-        "target": 20,
-        "deficit": 6,
-        "fill_pct": 70.0
+        "discipline": "Pressure",
+        "current": 21,
+        "target": 120,
+        "deficit": 99,
+        "fill_pct": 17.5
       },
       {
         "discipline": "Flow",
-        "current": 115,
+        "current": 33,
         "target": 140,
-        "deficit": 25,
-        "fill_pct": 82.1
+        "deficit": 107,
+        "fill_pct": 23.6
+      },
+      {
+        "discipline": "Level",
+        "current": 36,
+        "target": 140,
+        "deficit": 104,
+        "fill_pct": 25.7
+      },
+      {
+        "discipline": "Tank Gauging",
+        "current": 9,
+        "target": 25,
+        "deficit": 16,
+        "fill_pct": 36.0
+      },
+      {
+        "discipline": "Density / Nucleonic",
+        "current": 8,
+        "target": 20,
+        "deficit": 12,
+        "fill_pct": 40.0
+      },
+      {
+        "discipline": "Multi-Variable",
+        "current": 4,
+        "target": 10,
+        "deficit": 6,
+        "fill_pct": 40.0
       },
       {
         "discipline": "Valve / Positioner",
-        "current": 22,
+        "current": 11,
         "target": 25,
-        "deficit": 3,
-        "fill_pct": 88.0
+        "deficit": 14,
+        "fill_pct": 44.0
+      },
+      {
+        "discipline": "Safety / Ex / SIL",
+        "current": 21,
+        "target": 35,
+        "deficit": 14,
+        "fill_pct": 60.0
       }
     ],
     "workflow_gaps": [
       {
         "workflow": "Project_Engineering_Guide",
-        "current": 10,
+        "current": 7,
         "target": 40,
-        "deficit": 30,
-        "fill_pct": 25.0
+        "deficit": 33,
+        "fill_pct": 17.5
+      },
+      {
+        "workflow": "Sales_Datasheet",
+        "current": 282,
+        "target": 550,
+        "deficit": 268,
+        "fill_pct": 51.3
+      },
+      {
+        "workflow": "Service_Manual",
+        "current": 218,
+        "target": 280,
+        "deficit": 62,
+        "fill_pct": 77.9
       }
     ],
     "recommended_next_queries": [
-      "\"Pressure\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
       "\"Temperature\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
-      "\"Multi-Variable\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
-      "\"Tank Gauging\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
-      "\"Level\" process instrumentation datasheet OR \"operating manual\" filetype:pdf"
+      "\"Pressure\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
+      "\"Flow\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
+      "\"Level\" process instrumentation datasheet OR \"operating manual\" filetype:pdf",
+      "\"Tank Gauging\" process instrumentation datasheet OR \"operating manual\" filetype:pdf"
     ],
     "sample_invalid_pdfs": []
   },
   "learned_memory": {
     "blocked_domains": {
+      "www.transcat.com": {
+        "failures": 2,
+        "last_status": 403
+      },
       "controlvalverepairs.co.uk": {
         "failures": 2,
         "last_status": 403
       }
     },
-    "dead_urls_count": 3,
-    "downloaded_urls_count": 66
+    "dead_urls_count": 5,
+    "downloaded_urls_count": 62
   },
   "iteration_history": [
     {
       "iteration": 1,
-      "timestamp": "2026-12-21T07:41:12.692375+00:00",
+      "timestamp": "2026-12-21T08:31:38.700627+00:00",
       "queue_considered": 70,
-      "admitted_count": 56,
-      "rejected_count": 4,
-      "clean_verified_docs": 1035,
-      "delta_clean_docs": 55,
-      "composite_rsi_score": 87.3,
-      "delta_rsi_score": 4.94,
+      "admitted_count": 52,
+      "rejected_count": 8,
+      "clean_verified_docs": 497,
+      "delta_clean_docs": 51,
+      "composite_rsi_score": 49.34,
+      "delta_rsi_score": 6.82,
       "top_remaining_gaps": [
-        "Pressure (38/120)",
-        "Temperature (26/80)",
-        "Multi-Variable (6/10)",
-        "Level (89/140)"
+        "Temperature (9/80)",
+        "Pressure (21/120)",
+        "Flow (33/140)",
+        "Level (35/140)"
       ]
     },
     {
       "iteration": 2,
-      "timestamp": "2026-12-21T07:41:55.253339+00:00",
+      "timestamp": "2026-12-21T08:33:35.214366+00:00",
       "queue_considered": 11,
       "admitted_count": 10,
       "rejected_count": 1,
-      "clean_verified_docs": 1045,
+      "clean_verified_docs": 507,
       "delta_clean_docs": 10,
-      "composite_rsi_score": 87.35,
-      "delta_rsi_score": 0.05,
+      "composite_rsi_score": 50.08,
+      "delta_rsi_score": 0.74,
       "top_remaining_gaps": [
-        "Pressure (38/120)",
-        "Temperature (27/80)",
-        "Multi-Variable (6/10)",
-        "Tank Gauging (16/25)"
+        "Temperature (9/80)",
+        "Pressure (21/120)",
+        "Flow (33/140)",
+        "Level (36/140)"
       ]
     }
   ]
