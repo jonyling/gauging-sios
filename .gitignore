@@ -11,6 +11,10 @@ data/proposals/*.pdf
 data/proposals/golden_benchmarks/benchmark_results.json
 data/discovered_pdf_urls.json
 data/harvest_report_latest.json
+data/datasheets/**/*.pdf
+data/datasheets/**/*.PDF
+data/datasheets/**/*.txt
+data/datasheets/**/*.TXT
 data/quote_audit_log.csv
 data/excel_workflows/*.xlsx
 data/rsi_harvest_state.json
