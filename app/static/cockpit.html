@@ -323,13 +323,14 @@
     }
 
     function switchMainTab(name) {
-      for (const t of ["quote", "excel", "skills", "audit"]) {
+      for (const t of ["quote", "library", "excel", "skills", "audit"]) {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
         const btn = document.getElementById(`nav-${t}`);
         btn.className = t === name
-          ? "px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950"
-          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700";
+          ? "px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 cursor-pointer"
+          : "px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
       }
+      if (name === "library") loadPdfLibrary();
       if (name === "excel") loadExcelRegisters();
       if (name === "skills") loadSkills();
       if (name === "audit") loadAuditLog();
