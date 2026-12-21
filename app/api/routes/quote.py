@@ -166,3 +166,97 @@ def product_catalog(q: str = "", sellable_only: bool = True, limit: int = 100):
         ]
 
     return {"count": len(rows), "results": rows[: max(limit, 0)]}
+
+
+@lru_cache(maxsize=1)
+def _build_pdf_library_index(datasheets_dir_str: str) -> list[dict]:
+    """Build a fast cached index of all PDFs in data/datasheets/ classified by discipline & workflow."""
+    from scripts.rsi_datasheet_harness import classify_discipline, classify_workflow_role
+
+    base = Path(datasheets_dir_str)
+    items: list[dict] = []
+    if not base.exists():
+        return items
+
+    for pdf in sorted(base.rglob("*.pdf"), key=lambda p: p.name.lower()):
+        try:
+            stat = pdf.stat()
+        except OSError:
+            continue
+        if stat.st_size < 1024:
+            continue
+        txt_path = pdf.with_suffix(".txt")
+        head = ""
+        if txt_path.exists():
+            try:
+                head = txt_path.read_text(encoding="utf-8", errors="ignore")[:1800]
+            except OSError:
+                head = ""
+        rel_path = pdf.relative_to(base).as_posix()
+        items.append(
+            {
+                "filename": pdf.name,
+                "rel_path": rel_path,
+                "size_kb": round(stat.st_size / 1024.0, 1),
+                "has_txt": txt_path.exists(),
+                "discipline": classify_discipline(pdf.name, head),
+                "workflow": classify_workflow_role(pdf.name, head),
+            }
+        )
+    return items
+
+
+@router.get("/datasheets/library")
+def list_datasheets_library(
+    q: str = "",
+    discipline: str = "",
+    workflow: str = "",
+    limit: int = 100,
+    offset: int = 0,
+    settings=Depends(get_settings_dep),
+):
+    """Browse and filter all downloaded PDF datasheets & service manuals in data/datasheets/."""
+    items = _build_pdf_library_index(str(settings.datasheets_dir.resolve()))
+    filtered = items
+    if discipline and discipline != "ALL":
+        filtered = [i for i in filtered if i["discipline"] == discipline]
+    if workflow and workflow != "ALL":
+        filtered = [i for i in filtered if i["workflow"] == workflow]
+    if q.strip():
+        terms = [t for t in q.lower().split() if t]
+        filtered = [
+            i
+            for i in filtered
+            if all(
+                t in i["filename"].lower()
+                or t in i["discipline"].lower()
+                or t in i["workflow"].lower()
+                for t in terms
+            )
+        ]
+
+    disciplines = sorted({i["discipline"] for i in items})
+    workflows = sorted({i["workflow"] for i in items})
+    return {
+        "total_pdfs": len(items),
+        "matched": len(filtered),
+        "disciplines": disciplines,
+        "workflows": workflows,
+        "items": filtered[max(offset, 0) : max(offset, 0) + max(limit, 1)],
+    }
+
+
+@router.get("/datasheets/view/{rel_path:path}")
+def view_datasheet_pdf(rel_path: str, download: bool = False, settings=Depends(get_settings_dep)):
+    """Safely stream any downloaded datasheet/manual PDF inline in the browser (or download)."""
+    base = settings.datasheets_dir.resolve()
+    target = (base / rel_path).resolve()
+    if not target.is_relative_to(base) or not target.exists() or target.suffix.lower() != ".pdf":
+        raise HTTPException(status_code=404, detail="Datasheet PDF not found")
+    disposition = "attachment" if download else "inline"
+    return FileResponse(
+        path=str(target),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'{disposition}; filename="{target.name}"'},
+    )
+

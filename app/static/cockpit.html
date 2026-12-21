@@ -19,19 +19,20 @@
     <header class="card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Gauging &amp; Automation · SI-OS v0.4</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Gauging &amp; Automation · SI-OS v0.5</span>
           <span id="health-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Checking backend…</span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-bold mt-1 text-white">Super Intelligence Operating System — Live Quotation Cockpit</h1>
+        <h1 class="text-xl sm:text-2xl font-bold mt-1 text-white">Super Intelligence Operating System — Company-Wide Cockpit</h1>
         <p class="text-xs text-slate-400 mt-0.5">
-          Ontology-Governed RFQ-to-Quote · Layer 1 Discipline Gate · Pre-Intake Tier-3 Isolation · Local Excel Costing · Portable Agent Skills
+          Ontology-Governed Workflows · Textbook-Grounded Selection Skills · 1,100+ PDF Datasheet &amp; Manual Library · Local Excel Costing · Tier-3 Isolation
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchMainTab('quote')" id="nav-quote" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">Quote Workbench</button>
-        <button onclick="switchMainTab('excel')" id="nav-excel" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Excel Registers</button>
-        <button onclick="switchMainTab('skills')" id="nav-skills" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Agent Skills</button>
-        <button onclick="switchMainTab('audit')" id="nav-audit" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">Audit Log</button>
+        <button onclick="switchMainTab('quote')" id="nav-quote" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 cursor-pointer">Quote Workbench</button>
+        <button onclick="switchMainTab('library')" id="nav-library" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">PDF Library</button>
+        <button onclick="switchMainTab('excel')" id="nav-excel" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">Excel Registers</button>
+        <button onclick="switchMainTab('skills')" id="nav-skills" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">Agent Skills (5)</button>
+        <button onclick="switchMainTab('audit')" id="nav-audit" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">Audit Log</button>
       </div>
     </header>
 
@@ -109,7 +110,7 @@
           <button id="run-btn" onclick="runQuote()" class="w-full py-2.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
             Run SI-OS Quotation Pipeline
           </button>
-          <div id="run-status" class="text-xs text-slate-400 text-center hidden">Running Ontology + Gemini 2.5 Flash + Excel + Dual PDFs…</div>
+          <div id="run-status" class="text-xs text-slate-400 text-center hidden">Running Ontology + Gemini 3.5 Flash-Lite + Excel + Dual PDFs…</div>
         </div>
       </div>
 
@@ -185,6 +186,53 @@
             </div>
             <input id="s-notes" type="text" placeholder="Decision rationale (e.g., Emerson agreed to 2.5% co-funding)" class="input-box w-full rounded-lg px-3 py-1.5 text-xs" />
             <div id="s-msg" class="text-xs text-emerald-400 hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1B: 1,100+ PDF DATASHEET & SERVICE MANUAL LIBRARY -->
+    <section id="tab-library" class="hidden space-y-4">
+      <div class="card rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">Verified Process Instrumentation PDF Library (Sales · Service · Projects)</h2>
+            <p id="lib-stats" class="text-xs text-slate-400 mt-0.5">Loading 1,100+ local PDFs from data/datasheets/…</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="lib-q" type="text" oninput="loadPdfLibrary()" placeholder="Search model, brand, manual (e.g. 3051SMV, Fisher, SIL)..." class="input-box rounded-lg px-3 py-1.5 text-xs w-64" />
+            <select id="lib-disc" onchange="loadPdfLibrary()" class="input-box rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">All Disciplines</option>
+            </select>
+            <select id="lib-wf" onchange="loadPdfLibrary()" class="input-box rounded-lg px-2.5 py-1.5 text-xs">
+              <option value="ALL">All Workflows</option>
+              <option value="Sales_Datasheet">Sales Datasheet</option>
+              <option value="Service_Manual">Service Manual</option>
+              <option value="Project_Engineering_Guide">Project Eng. Guide</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+          <div class="lg:col-span-6 overflow-x-auto max-h-[560px] overflow-y-auto border border-slate-800 rounded-lg">
+            <table class="w-full text-xs text-left">
+              <thead class="text-slate-400 bg-slate-900/90 sticky top-0 border-b border-slate-700">
+                <tr>
+                  <th class="py-2 px-3">PDF Filename</th>
+                  <th class="py-2 px-2">Discipline</th>
+                  <th class="py-2 px-2">Role</th>
+                  <th class="py-2 px-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="lib-rows" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-6 flex flex-col border border-slate-800 rounded-lg bg-slate-950 overflow-hidden min-h-[560px]">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-900 border-b border-slate-800 text-xs">
+              <span id="pdf-preview-title" class="font-mono text-slate-300 truncate">Select any PDF on the left to preview inline</span>
+              <a id="pdf-preview-open" href="#" target="_blank" class="hidden px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold shrink-0">Open Full Tab ↗</a>
+            </div>
+            <iframe id="pdf-preview-frame" class="w-full flex-1 bg-slate-950" src="about:blank"></iframe>
           </div>
         </div>
       </div>
@@ -473,6 +521,59 @@
           <td class="py-1.5 font-mono">${r.human_signoff_status} ${r.signed_off_by ? '(' + r.signed_off_by + ')' : ''}</td>
         </tr>
       `).join("");
+    }
+
+    let libDisciplinesPopulated = false;
+
+    async function loadPdfLibrary() {
+      const q = document.getElementById("lib-q").value || "";
+      const disc = document.getElementById("lib-disc").value || "ALL";
+      const wf = document.getElementById("lib-wf").value || "ALL";
+      const params = new URLSearchParams({ q, discipline: disc, workflow: wf, limit: "150" });
+      const d = await (await fetch(`/api/datasheets/library?${params}`)).json();
+
+      if (!libDisciplinesPopulated && d.disciplines?.length) {
+        const sel = document.getElementById("lib-disc");
+        sel.innerHTML = `<option value="ALL">All Disciplines (${d.disciplines.length})</option>` +
+          d.disciplines.map(x => `<option value="${x}">${x}</option>`).join("");
+        libDisciplinesPopulated = true;
+      }
+
+      document.getElementById("lib-stats").textContent =
+        `Showing ${d.items.length} of ${d.matched} matching PDFs (${d.total_pdfs} total PDFs on disk in data/datasheets/)`;
+
+      document.getElementById("lib-rows").innerHTML = (d.items || []).map(item => {
+        const enc = encodeURIComponent(item.rel_path).replace(/%2F/g, "/");
+        const safeName = item.filename.replace(/'/g, "\\'");
+        const roleLabel = item.workflow.replace(/_/g, " ");
+        const roleCls = item.workflow === "Service_Manual"
+          ? "bg-amber-950 text-amber-300 border-amber-800"
+          : item.workflow === "Project_Engineering_Guide"
+            ? "bg-purple-950 text-purple-300 border-purple-800"
+            : "bg-sky-950 text-sky-300 border-sky-800";
+        return `
+          <tr class="hover:bg-slate-900/70">
+            <td class="py-2 px-3 font-mono text-slate-200 break-all">
+              ${item.filename}
+              <div class="text-[11px] text-slate-500">${item.size_kb} KB ${item.has_txt ? "· .txt indexed" : ""}</div>
+            </td>
+            <td class="py-2 px-2 text-slate-300 whitespace-nowrap">${item.discipline}</td>
+            <td class="py-2 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded border text-[10px] ${roleCls}">${roleLabel}</span></td>
+            <td class="py-2 px-2 text-right whitespace-nowrap space-x-1">
+              <button onclick="previewPdf('${enc}', '${safeName}')" class="px-2 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer">View</button>
+              <a href="/api/datasheets/view/${enc}?download=true" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">↓</a>
+            </td>
+          </tr>`;
+      }).join("") || `<tr><td colspan="4" class="py-6 text-center text-slate-400">No PDFs match your filter.</td></tr>`;
+    }
+
+    function previewPdf(encodedPath, filename) {
+      const url = `/api/datasheets/view/${encodedPath}`;
+      document.getElementById("pdf-preview-title").textContent = filename;
+      const openLink = document.getElementById("pdf-preview-open");
+      openLink.href = url;
+      openLink.classList.remove("hidden");
+      document.getElementById("pdf-preview-frame").src = url;
     }
 
     checkHealth();
