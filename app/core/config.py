@@ -31,12 +31,6 @@ class Settings(BaseSettings):
     api_port: int = 8000
     api_base_url: str = "http://127.0.0.1:8000"
 
-    # Hermes
-    hermes_enabled: bool = False
-    hermes_model: str = "grok-4.3"
-    hermes_max_iterations: int = 15
-    hermes_skip_memory: bool = True
-
     # Paths
     datasheets_dir: Path = PROJECT_ROOT / "data" / "datasheets"
     price_lists_dir: Path = PROJECT_ROOT / "data" / "price_lists"

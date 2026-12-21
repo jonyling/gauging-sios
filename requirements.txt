@@ -1,7 +1,6 @@
-# Core API & UI
+# Core API & Web Cockpit
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
-streamlit>=1.40.0
 httpx>=0.27.0
 beautifulsoup4>=4.12.0
 PyYAML>=6.0.0
@@ -9,24 +8,16 @@ pydantic>=2.9.0
 pydantic-settings>=2.6.0
 python-dotenv>=1.0.1
 
-# LLM (xAI Grok — OpenAI-compatible API client)
-# The model is configured in .env as XAI_MODEL=grok-4.3.
+# LLM Client (Google Gemini / xAI Grok via OpenAI-compatible SDK)
 openai>=1.55.0
 
-# RAG & data
+# RAG, Datasheets & Local Excel Workflows
 numpy>=1.26.0
 pandas>=2.2.0
 openpyxl>=3.1.0
 pypdf>=5.1.0
-# Optional for semantic embeddings; RAGService falls back to fast cached keyword search if unavailable
+# Optional for dense semantic embeddings; RAGService falls back to fast cached keyword search if omitted
 sentence-transformers>=3.3.0
 
-# PDF proposals
+# Dual PDF Generation (Customer Draft + Internal Governance Review Sheet)
 reportlab>=4.2.0
-
-# Optional: Hermes Agent (install separately — see README)
-# pip install git+https://github.com/NousResearch/hermes-agent.git
-
-# Optional fallbacks for multi-agent orchestration
-langgraph>=0.2.0
-langchain-core>=0.3.0

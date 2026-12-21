@@ -72,7 +72,6 @@ class TestDay4WorkflowsAndSkills(unittest.TestCase):
         self.settings = Settings(
             gemini_api_key="",
             xai_api_key="",
-            hermes_enabled=False,
             proposals_dir=self.tmp_dir / "proposals",
         )
         self.excel = ExcelWorkflowService(workflows_dir=self.tmp_dir / "excel")

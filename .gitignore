@@ -13,6 +13,7 @@ data/discovered_pdf_urls.json
 data/harvest_report_latest.json
 data/quote_audit_log.csv
 data/excel_workflows/*.xlsx
+data/rsi_harvest_state.json
 *.egg-info/
 dist/
 build/

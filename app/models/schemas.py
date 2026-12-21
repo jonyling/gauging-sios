@@ -219,7 +219,6 @@ class HealthResponse(BaseModel):
     llm_configured: bool
     llm_provider: str = "None (Offline Fallback)"
     llm_model: str = "offline-template"
-    hermes_enabled: bool
     datasheet_count: int
     price_list_count: int
     rag_index_stale: bool = False

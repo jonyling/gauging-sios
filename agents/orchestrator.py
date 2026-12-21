@@ -141,7 +141,7 @@ class QuoteOrchestrator:
             "include_pricing": request.include_pricing,
             "is_special_project_discount": request.is_special_project_discount,
             "metadata": {
-                "engine": "hermes" if self.settings.hermes_enabled else "sequential",
+                "engine": "sios-multi-agent",
                 "llm_provider": self.settings.active_llm_provider,
                 "llm_model": self.settings.active_llm_model,
             },

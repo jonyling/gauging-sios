@@ -84,3 +84,187 @@ principals:
     brand_names: [SUP, Supmea]
     portal_url: https://www.supmea.com/
     known_pdfs: []
+
+# Curated Multi-Vendor RSI Library (Sales Datasheets, Service Manuals & Project Engineering Guides)
+# Used by scripts/rsi_datasheet_harness.py to close discipline & workflow gaps cleanly.
+rsi_library_urls:
+  # --- Multi-Variable Transmitters (True Embedded P + DP + T) ---
+  - url: https://www.transcat.com/media/pdf/3051SMV.pdf
+    prefix: rosemount_3051smv_mvt
+    discipline: Multi-Variable
+    workflow: Sales_Datasheet
+  - url: https://www.xktransmitter.com/uploads/11694/files/Rosemount-3051S-MultiVariable-Transmitter.pdf
+    prefix: rosemount_3051smv_manual
+    discipline: Multi-Variable
+    workflow: Sales_Datasheet
+  - url: https://web-material3.yokogawa.com/GS01C25R01-01EN.pdf
+    prefix: yokogawa_ejx910a_mvt_datasheet
+    discipline: Multi-Variable
+    workflow: Sales_Datasheet
+  - url: https://web-material3.yokogawa.com/IM01C25R01-01EN.pdf
+    prefix: yokogawa_ejx910a_mvt_manual
+    discipline: Multi-Variable
+    workflow: Service_Manual
+
+  # --- Control Valves, Actuators & Digital Valve Positioners ---
+  - url: https://www.heatingandprocess.com/wp-content/uploads/2016/07/Fisher-Control-Valve-Handbook.pdf
+    prefix: fisher_control_valve_handbook
+    discipline: Valve / Positioner
+    workflow: Project_Engineering_Guide
+  - url: https://paccon.com.au/wp-content/uploads/2022/01/manuals-guides-control-valve-handbook-fisher-en-3661206.pdf
+    prefix: fisher_control_valve_handbook_5th
+    discipline: Valve / Positioner
+    workflow: Project_Engineering_Guide
+  - url: https://www.askalon.com/uploads/downloads/product_bulletin_fisher_ed_ead_edr.pdf
+    prefix: fisher_ed_control_valve
+    discipline: Valve / Positioner
+    workflow: Sales_Datasheet
+  - url: https://www.askalon.com/uploads/downloads/product_bulletin_fisher_ez_sliding_stem.pdf
+    prefix: fisher_ez_control_valve
+    discipline: Valve / Positioner
+    workflow: Sales_Datasheet
+  - url: https://controlvalverepairs.co.uk/wp-content/uploads/2016/12/ET.pdf
+    prefix: fisher_et_control_valve
+    discipline: Valve / Positioner
+    workflow: Sales_Datasheet
+  - url: https://cache.industry.siemens.com/dl/files/419/109782419/att_1034214/v1/A5E00074631-AFen_PS2HART_OI_en-US.pdf
+    prefix: siemens_sipart_ps2_manual
+    discipline: Valve / Positioner
+    workflow: Service_Manual
+
+  # --- Flow Measurement (Coriolis, Magflow, Ultrasonic, DP) ---
+  - url: https://cdn.krohne.com/pick2/tagged_docs/TD_OPTIMASS_6000_en_181001_4001894104_R04___1000486447_1__.pdf
+    prefix: krohne_optimass_6000_coriolis_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://cdn.krohne.com/pick2/tagged_docs/MA_OPTIMASS_6000_en_140717_4001894003_R03___1000273132_1__.pdf
+    prefix: krohne_optimass_6000_coriolis_handbook
+    discipline: Flow
+    workflow: Project_Engineering_Guide
+  - url: https://cdn.krohne.com/pick2/tagged_docs/TD_OPTIMASS1400_en_190507_4004170302_R02.pdf
+    prefix: krohne_optimass_1400_coriolis_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://cdn.krohne.com/pick2/tagged_docs/MA_OPTIMASS_7400_en_170901_4004537402_R02___1000437697_1__.pdf
+    prefix: krohne_optimass_7400_handbook
+    discipline: Flow
+    workflow: Project_Engineering_Guide
+  - url: https://cdn.krohne.com/pick2/tagged_docs/TD_OPTIFLUX_4000_en_160831_4000525104_R07___1000385333_1__.pdf
+    prefix: krohne_optiflux_4000_magflow_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://cdn.krohne.com/pick2/tagged_docs/TD_OPTIFLUX_2000_en_171123_4000086806_R10___1000444985_1__.pdf
+    prefix: krohne_optiflux_2000_magflow_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://bdih-download.endress.com/file/49a40c57d7d333fbd35e00f29cbd0d0e/TI01009DEN_1915.pdf
+    prefix: eh_promass_e200_coriolis_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://bdih-download.endress.com/file/3fc74145f9db2144a00b279f15790021/BA01741DEN_0625-00.pdf
+    prefix: eh_promass_i300_viscosity_manual
+    discipline: Flow
+    workflow: Service_Manual
+  - url: https://bdih-download.endress.com/file/7b7787a52f8ebb456e10480610a46f10/BA00059DEN_1514.pdf
+    prefix: eh_promass_83_hart_manual
+    discipline: Flow
+    workflow: Service_Manual
+  - url: https://web-material3.yokogawa.com/GS01E22A01-01EN.pdf
+    prefix: yokogawa_admag_axg_magflow_ds
+    discipline: Flow
+    workflow: Sales_Datasheet
+  - url: https://web-material3.yokogawa.com/IM01E22A01-01EN.pdf
+    prefix: yokogawa_admag_axg_magflow_manual
+    discipline: Flow
+    workflow: Service_Manual
+
+  # --- Pressure & Differential Pressure ---
+  - url: https://web-material3.yokogawa.com/GS01C25B01-01EN.pdf
+    prefix: yokogawa_ejx110a_dp_ds
+    discipline: Pressure
+    workflow: Sales_Datasheet
+  - url: https://isurplus.com.au/manuals/Yokogawa%20EJX%20110A%20User%20Manual.pdf
+    prefix: yokogawa_ejx110a_user_manual
+    discipline: Pressure
+    workflow: Service_Manual
+  - url: https://bdih-download.endress.com/file/b27e55e81ae02c0b1b6c54d906000f49/BA00382PEN_2122-00.pdf
+    prefix: eh_cerabar_deltabar_m_manual
+    discipline: Pressure
+    workflow: Service_Manual
+  - url: https://cache.industry.siemens.com/dl/files/273/109955273/att_1267115/v1/A5E44852162en_P320P420_HART_OI_en-US.pdf
+    prefix: siemens_sitrans_p320_p420_manual
+    discipline: Pressure
+    workflow: Service_Manual
+  - url: https://www.processinstrumentsolutions.co.uk/wp-content/uploads/2021/05/A5E44852162-ADen_P320P420_HART_OI_en-US.pdf
+    prefix: siemens_sitrans_p320_p420_manual_alt
+    discipline: Pressure
+    workflow: Service_Manual
+
+  # --- Temperature Transmitters & RTD/TC ---
+  - url: https://www.transcat.com/media/pdf/Rosemount-3144P.pdf
+    prefix: rosemount_3144p_temp_ds
+    discipline: Temperature
+    workflow: Sales_Datasheet
+  - url: https://cascadeautomation.com/wp-content/uploads/2018/03/rosemount_644_im.pdf
+    prefix: rosemount_644_temp_manual
+    discipline: Temperature
+    workflow: Service_Manual
+
+  # --- Level & Tank Gauging ---
+  - url: http://www.processinstrument.net/download/Rosemount/Rosemount-5900s-radar-level-gauge.pdf
+    prefix: rosemount_5900s_tank_gauging_ds
+    discipline: Tank Gauging
+    workflow: Sales_Datasheet
+  - url: http://www.instrumart.com/assets/rosemount-5300-series-manual.pdf
+    prefix: rosemount_5300_gwr_manual
+    discipline: Level
+    workflow: Service_Manual
+
+  # --- Functional Safety (SIL 2 / SIL 3) & Hazardous Area Manuals ---
+  - url: https://bdih-download.endress.com/files/DLA/005056A500261EDB828CEA70433F3E67/FY01003FEN_0220.pdf
+    prefix: eh_liquiphant_ftl51b_sil2_safety_manual
+    discipline: Safety / Ex / SIL
+    workflow: Service_Manual
+  - url: https://bdih-download.endress.com/file/110ae8ff68c147582333b1ff6e567fb8/FY01058FEN_0121-00.pdf
+    prefix: eh_levelflex_fmp51_sil2_safety_manual
+    discipline: Safety / Ex / SIL
+    workflow: Service_Manual
+  - url: https://bdih-download.endress.com/file/415e107f8136c7dd7df76f7bbae3f28d/FY01078FEN_0223-00.pdf
+    prefix: eh_liquiphant_ftl81_failsafe_sil3_manual
+    discipline: Safety / Ex / SIL
+    workflow: Service_Manual
+  - url: https://bdih-download.endress.com/file/6516de2b48c5b35bd444eed969855961/SD00231FEN_1414.pdf
+    prefix: eh_liquiphant_nivotester_sil2_manual
+    discipline: Safety / Ex / SIL
+    workflow: Service_Manual
+  - url: https://cdn.krohne.com/pick2/tagged_docs/MA_Haz_Areas_Rev_08_en___1000194935_1__.pdf
+    prefix: krohne_optimass_hazardous_areas_manual
+    discipline: Safety / Ex / SIL
+    workflow: Project_Engineering_Guide
+
+  # --- Process Analytical (pH, Conductivity, Dissolved Oxygen, O2) ---
+  - url: https://web-material3.yokogawa.com/product_SC450G_IM_Japan_04.pdf
+    prefix: yokogawa_sc450g_conductivity_manual
+    discipline: Analytical
+    workflow: Service_Manual
+  - url: https://portal.endress.com/wa001/dla/5000000/6574/000/01/FA010-E.pdf
+    prefix: eh_dissolved_oxygen_engineering_guide
+    discipline: Analytical
+    workflow: Project_Engineering_Guide
+  - url: https://www.processsensing.com/docs/manual/MANUAL_1500-1500D_50927.pdf
+    prefix: processsensing_gpr1500_oxygen_manual
+    discipline: Analytical
+    workflow: Service_Manual
+  - url: https://assets.dwyeromega.com/manuals-do/AI_GPR_1500IS-LD-manual-30911.pdf
+    prefix: dwyeromega_gpr1500is_ex_oxygen_manual
+    discipline: Analytical
+    workflow: Service_Manual
+  - url: https://www.ilan-gavish.co.il/Files/sup-dy2900-dissolved-oxygen-meter-datasheet.pdf
+    prefix: supmea_dy2900_do_analyzer_ds
+    discipline: Analytical
+    workflow: Sales_Datasheet
+  - url: https://flutrol.co.th/sites/11024/files/u/Data%20Sheet/Analyzer/PH-6100%20Series.pdf
+    prefix: ph6100_ph_orp_transmitter_ds
+    discipline: Analytical
+    workflow: Sales_Datasheet
+

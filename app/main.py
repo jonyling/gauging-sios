@@ -11,15 +11,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from app.api.routes import datasheets, quote
+from app.api.routes import quote
 from app.core.config import PROJECT_ROOT, get_settings
 
 settings = get_settings()
 
 app = FastAPI(
     title="Gauging SI-OS API",
-    description="Gauging & Automation — SI-OS ontology-governed multi-agent quotation backend",
-    version="0.4.0",
+    description="Gauging & Automation — Company-Wide Ontology-Governed Super Intelligence Operating System (SI-OS)",
+    version="0.5.0",
 )
 
 app.add_middleware(
@@ -31,7 +31,6 @@ app.add_middleware(
 )
 
 app.include_router(quote.router)
-app.include_router(datasheets.router)
 
 
 @app.on_event("startup")

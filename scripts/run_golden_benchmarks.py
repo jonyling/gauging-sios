@@ -116,7 +116,7 @@ def main() -> None:
     for old in out_dir.glob("*.pdf"):
         old.unlink()
 
-    settings = Settings(hermes_enabled=False, proposals_dir=out_dir)
+    settings = Settings(proposals_dir=out_dir)
     print(f"Active LLM: {settings.active_llm_provider} / {settings.active_llm_model} (live={settings.llm_available})")
     rag = RAGService(settings)
     audit = AuditLogService()

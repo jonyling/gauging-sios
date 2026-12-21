@@ -92,7 +92,7 @@ class FakePricingService:
 
 class TestDay2OntologyIntegration(unittest.TestCase):
     def setUp(self) -> None:
-        self.settings = Settings(xai_api_key="", hermes_enabled=False)
+        self.settings = Settings(gemini_api_key="", xai_api_key="")
 
     def test_google_jurong_island_datacentre_messy_rfq(self) -> None:
         """Full end-to-end verification on the user's real Day 2 messy Test RFQ."""

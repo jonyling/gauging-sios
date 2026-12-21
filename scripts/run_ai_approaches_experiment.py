@@ -76,7 +76,7 @@ def _has_tier3_leak(text: str) -> bool:
 
 
 def main() -> None:
-    settings = Settings(hermes_enabled=False)
+    settings = Settings()
     llm = GrokClient(settings)
     rag = RAGService(settings)
     orch = QuoteOrchestrator(

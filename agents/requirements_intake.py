@@ -6,7 +6,6 @@ import re
 from typing import Any
 
 from agents.base import BaseAgent
-from agents.hermes_bridge import run_hermes_task
 from app.models.schemas import StructuredRequirements
 
 
@@ -32,37 +31,21 @@ hazardous_area (string or null), quantity (int), notes (string), raw_summary (st
         text = context["requirements_text"]
         qty = context.get("quantity_hint", 1)
 
-        hermes_out = ""
-        if self.settings.hermes_enabled:
-            hermes_out = run_hermes_task(
-                self.settings,
-                f"Parse this RFQ into structured requirements:\n\n{text}",
-                system_prompt=self.system_prompt,
-            )
-
-        structured: StructuredRequirements
-        if hermes_out:
+        data = self._llm_json(
+            f"RFQ text:\n{text}\n\nDefault quantity: {qty}. Return JSON only."
+        )
+        if data:
             structured = StructuredRequirements(
-                raw_summary=hermes_out[:500],
-                quantity=qty,
-                notes=hermes_out,
+                instrument_types=data.get("instrument_types", []),
+                measurement_parameters=data.get("measurement_parameters", []),
+                process_conditions=data.get("process_conditions", []),
+                hazardous_area=data.get("hazardous_area"),
+                quantity=int(data.get("quantity", qty)),
+                notes=data.get("notes", ""),
+                raw_summary=data.get("raw_summary", text[:300]),
             )
         else:
-            data = self._llm_json(
-                f"RFQ text:\n{text}\n\nDefault quantity: {qty}. Return JSON only."
-            )
-            if data:
-                structured = StructuredRequirements(
-                    instrument_types=data.get("instrument_types", []),
-                    measurement_parameters=data.get("measurement_parameters", []),
-                    process_conditions=data.get("process_conditions", []),
-                    hazardous_area=data.get("hazardous_area"),
-                    quantity=int(data.get("quantity", qty)),
-                    notes=data.get("notes", ""),
-                    raw_summary=data.get("raw_summary", text[:300]),
-                )
-            else:
-                structured = self._rule_based_parse(text, qty)
+            structured = self._rule_based_parse(text, qty)
 
         return {"structured_requirements": structured}
 
@@ -85,6 +68,6 @@ hazardous_area (string or null), quantity (int), notes (string), raw_summary (st
             process_conditions=[],
             hazardous_area=haz,
             quantity=qty,
-            notes="Parsed locally (no LLM). Set XAI_API_KEY for richer intake.",
+            notes="Parsed locally (no LLM). Set GEMINI_API_KEY (or XAI_API_KEY) for richer intake.",
             raw_summary=text[:400],
         )

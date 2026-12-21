@@ -117,8 +117,8 @@ class TestDay3GoldenBenchmarks(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp_dir = Path(self._tmp.name)
         self.settings = Settings(
+            gemini_api_key="",
             xai_api_key="",
-            hermes_enabled=False,
             proposals_dir=self.tmp_dir / "proposals",
         )
         self.audit_log = AuditLogService(log_path=self.tmp_dir / "quote_audit_log.csv")
